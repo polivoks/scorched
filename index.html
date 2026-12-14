@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SCORCHED EARTH — The Mother of All Games</title>
+  <title>SCORCHED EARTH — Multiplayer &amp; Retro Artillery</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -185,7 +185,7 @@
       color: var(--accent);
     }
 
-    select {
+    select, input[type="text"] {
       font-family: inherit;
       background: var(--panel-light);
       color: var(--text);
@@ -193,14 +193,17 @@
       padding: 4px 6px;
       border-radius: 3px;
       font-size: inherit;
+    }
+
+    select {
       max-width: 210px;
     }
 
-    /* OVERLAYS (START MENU, SHOP, ROUND END) */
+    /* OVERLAYS */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 10, 16, 0.9);
+      background: rgba(7, 10, 16, 0.92);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -218,14 +221,13 @@
       border: 2px solid var(--accent);
       border-radius: 6px;
       width: 100%;
-      max-width: 780px;
+      max-width: 800px;
       max-height: calc(100dvh - 20px);
       overflow-y: auto;
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: 0 12px 45px rgba(0, 0, 0, 0.9);
     }
 
-    /* LANGUAGE FLAG BUTTON IN TOP RIGHT OF MAIN MENU */
     .lang-flag-btn {
       position: absolute;
       top: 12px;
@@ -233,57 +235,137 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       background: var(--panel-light);
       border: 1px solid var(--border);
       border-radius: 4px;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
     }
 
     .lang-flag-btn:hover {
       border-color: var(--accent);
       background: #2c374d;
-      transform: scale(1.04);
     }
 
     .lang-flag-btn svg {
-      width: 28px;
-      height: 18px;
+      width: 26px;
+      height: 17px;
       display: block;
       border-radius: 2px;
-      box-shadow: 0 0 3px rgba(0,0,0,0.6);
     }
 
     .modal h1 {
       color: var(--accent);
-      font-size: clamp(19px, 3vw, 25px);
+      font-size: clamp(18px, 3vw, 24px);
       text-align: center;
       letter-spacing: 1.5px;
-      margin-bottom: 3px;
-      padding-right: 48px;
-      padding-left: 48px;
+      margin-bottom: 2px;
+      padding: 0 46px;
     }
 
     .subtitle {
       text-align: center;
       color: var(--muted);
-      font-size: clamp(11px, 1.4vw, 13px);
-      margin-bottom: 12px;
+      font-size: clamp(11px, 1.4vw, 12px);
+      margin-bottom: 10px;
+    }
+
+    /* MODE TABS */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-tab {
+      padding: 7px 10px;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .mode-tab.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    /* ONLINE LOBBY BOX */
+    .online-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .online-box {
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .online-box h3 {
+      font-size: 12px;
+      color: var(--info);
+    }
+
+    .code-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px dashed var(--accent);
+      padding: 6px 8px;
+      border-radius: 4px;
+      gap: 6px;
+    }
+
+    .room-code-text {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+
+    .join-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .join-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--bg);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .net-status {
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 15px;
     }
 
     .setup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
     }
 
     .setup-card {
       background: var(--panel-light);
       border: 1px solid var(--border);
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-radius: 4px;
     }
 
@@ -296,34 +378,27 @@
 
     .setup-card select, .setup-card input {
       width: 100%;
-      font-family: inherit;
       background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 7px;
-      border-radius: 3px;
+      padding: 5px 6px;
       font-size: 12px;
+      max-width: 100%;
     }
 
     .player-row {
       display: grid;
-      grid-template-columns: 22px 1fr 145px;
+      grid-template-columns: 20px 1fr 150px;
       gap: 6px;
       align-items: center;
       background: var(--panel-light);
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-radius: 4px;
       margin-bottom: 5px;
       border: 1px solid var(--border);
     }
 
     .player-row input {
-      font-family: inherit;
       background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
       padding: 4px 6px;
-      border-radius: 3px;
       font-size: 12px;
       min-width: 0;
     }
@@ -334,7 +409,6 @@
       font-size: 12px;
     }
 
-    /* BIOME SELECTOR CHIPS */
     .biome-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -353,8 +427,6 @@
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 3px;
-      cursor: pointer;
-      text-align: center;
     }
 
     .biome-chip.active {
@@ -376,7 +448,7 @@
 
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 7px;
       margin-bottom: 12px;
     }
@@ -445,18 +517,11 @@
     }
 
     @media (max-width: 640px) {
+      .online-grid {
+        grid-template-columns: 1fr;
+      }
       .biome-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .top-bar {
-        padding: 4px 6px;
-      }
-      .controls-bar {
-        padding: 4px 6px;
-        gap: 4px;
-      }
-      .modal {
-        padding: 12px;
       }
       .player-row {
         grid-template-columns: 18px 1fr 125px;
@@ -477,7 +542,7 @@
       <span class="badge" id="turnBadge"><span class="tank-dot" id="turnDot"></span><span id="turnName">Игрок 1</span></span>
       <span class="badge" id="hpBadge">HP: 100</span>
       <span class="badge" id="shieldBadge" style="display:none; color:#38bdf8;">Щит: 0</span>
-      <span class="badge" id="moneyBadge" style="color:#22c55e;">$1000</span>
+      <span class="badge" id="moneyBadge" style="color:#22c55e;">$1200</span>
     </div>
     <div class="top-group">
       <button id="btnSound" title="Sound">🔊</button>
@@ -494,7 +559,7 @@
   <div class="controls-bar">
     <div class="ctrl-cluster">
       <button id="btnMoveLeft" title="A">◄ ⛽</button>
-      <span class="badge" id="fuelBadge" style="font-size:11px;">50</span>
+      <span class="badge" id="fuelBadge" style="font-size:11px;">60</span>
       <button id="btnMoveRight" title="D">⛽ ►</button>
     </div>
 
@@ -511,7 +576,7 @@
       <span id="lblPower">Сила:</span>
       <button id="btnPowerDown5">-50</button>
       <button id="btnPowerDown1">-10</button>
-      <span class="ctrl-value" id="powerVal">500</span>
+      <span class="ctrl-value" id="powerVal">520</span>
       <button id="btnPowerUp1">+10</button>
       <button id="btnPowerUp5">+50</button>
     </div>
@@ -525,7 +590,6 @@
   <!-- START MENU OVERLAY -->
   <div class="overlay" id="menuOverlay">
     <div class="modal">
-      <!-- INVERSE LANGUAGE SWITCH FLAG BUTTON -->
       <button class="lang-flag-btn" id="btnLangToggle" title="Switch language">
         <span id="langFlagIcon"></span>
       </button>
@@ -533,7 +597,43 @@
       <h1>SCORCHED EARTH</h1>
       <div class="subtitle" id="menuSubtitle">«The Mother of All Games» — HTML5 Ретро-Артиллерия</div>
 
-      <div class="setup-grid">
+      <!-- MODE TABS: LOCAL VS ONLINE ROOM CODE -->
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabLocal">🎮 Локальная игра / Боты</button>
+        <button type="button" class="mode-tab" id="tabOnline">🌐 Онлайн-комната (по коду)</button>
+      </div>
+
+      <!-- ONLINE LOBBY SECTION -->
+      <div id="onlineLobbySection" class="hidden">
+        <div class="online-grid">
+          <div class="online-box">
+            <h3 id="lblCreateRoom">1. Создать комнату (Хост)</h3>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="hostNickInput" maxlength="12" placeholder="Ваш позывной" style="flex:1; background:var(--bg);" />
+              <button type="button" class="btn-primary" id="btnCreateRoom">Создать</button>
+            </div>
+            <div class="code-display" id="roomCodeBox" style="display:none;">
+              <span class="room-code-text" id="roomCodeDisplay">-----</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="btnCopyCode">Код</button>
+                <button type="button" id="btnCopyLink">Ссылка</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="online-box">
+            <h3 id="lblJoinRoom">2. Войти по кодовому слову</h3>
+            <input type="text" id="guestNickInput" maxlength="12" placeholder="Ваш позывной" style="background:var(--bg);" />
+            <div class="join-row">
+              <input type="text" id="joinCodeInput" maxlength="8" placeholder="КОД (напр. TANKZ)" />
+              <button type="button" class="btn-primary" id="btnJoinRoom">Войти</button>
+            </div>
+          </div>
+        </div>
+        <div class="net-status" id="netStatusText"></div>
+      </div>
+
+      <div class="setup-grid" id="matchSettingsGrid">
         <div class="setup-card">
           <label id="lblRounds">Количество раундов</label>
           <select id="cfgRounds">
@@ -560,21 +660,18 @@
         </div>
       </div>
 
-      <div class="setup-card" style="margin-bottom: 10px;">
+      <div class="setup-card" id="biomeCard" style="margin-bottom: 8px;">
         <label id="lblBiomeSelect">Ландшафт арены (попиксельно разрушаемый)</label>
         <div class="biome-grid" id="biomeGrid"></div>
       </div>
 
       <div id="playersSetupList"></div>
 
-      <div style="display:flex; justify-content:center; gap:10px; margin-top:12px;">
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
         <button class="btn-primary" id="btnStartGame" style="font-size:15px; padding:9px 26px;">В БОЙ!</button>
       </div>
 
-      <div class="hint-bar" id="menuHintBar">
-        Управление: <b>◄/►</b> угол, <b>▲/▼</b> сила, <b>Пробел</b> выстрел, <b>Tab</b> смена снаряда, <b>A/D</b> переезд.<br/>
-        В небе пролетают самолёты: бомбардировщики сбрасывают снаряды, а транспортники — ящики с лутом по ветру!
-      </div>
+      <div class="hint-bar" id="menuHintBar"></div>
     </div>
   </div>
 
@@ -594,7 +691,8 @@
 
       <div class="shop-grid" id="shopGrid"></div>
 
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px;">
+        <span id="shopWaitHint" style="font-size:11px; color:var(--info);"></span>
         <button class="btn-primary" id="btnShopDone" style="padding:8px 20px;">ГОТОВО ►</button>
       </div>
     </div>
@@ -626,6 +724,49 @@
   <script>
     'use strict';
 
+    // ==================== NON-BLOCKING PEERJS LOADER (PREVENTS WHITE SCREEN) ====================
+    let peerLibPromise = null;
+    function ensurePeerJS() {
+      if (window.Peer) return Promise.resolve(window.Peer);
+      if (peerLibPromise) return peerLibPromise;
+
+      const cdns = [
+        'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+        'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+      ];
+
+      peerLibPromise = new Promise((resolve, reject) => {
+        let idx = 0;
+        function tryNext() {
+          if (window.Peer) return resolve(window.Peer);
+          if (idx >= cdns.length) {
+            peerLibPromise = null;
+            return reject(new Error('PeerJS CDN unreachable'));
+          }
+          const script = document.createElement('script');
+          script.src = cdns[idx++];
+          script.async = true;
+          const timer = setTimeout(() => {
+            script.remove();
+            tryNext();
+          }, 4500);
+          script.onload = () => {
+            clearTimeout(timer);
+            if (window.Peer) resolve(window.Peer);
+            else tryNext();
+          };
+          script.onerror = () => {
+            clearTimeout(timer);
+            script.remove();
+            tryNext();
+          };
+          document.head.appendChild(script);
+        }
+        tryNext();
+      });
+      return peerLibPromise;
+    }
+
     // ==================== LOCALIZATION (RU / EN) ====================
     let currentLang = 'ru';
     try {
@@ -652,6 +793,25 @@
     const I18N = {
       ru: {
         subtitle: '«The Mother of All Games» — HTML5 Ретро-Артиллерия',
+        tabLocal: '🎮 Локальная игра / Боты',
+        tabOnline: '🌐 Онлайн-комната (по коду)',
+        createRoomTitle: '1. Создать комнату (Хост)',
+        joinRoomTitle: '2. Войти по кодовому слову',
+        nickPlaceholder: 'Ваш позывной',
+        codePlaceholder: 'КОД (напр. TANKZ)',
+        createBtn: 'Создать',
+        joinBtn: 'Войти',
+        copyCodeBtn: 'Код',
+        copyLinkBtn: 'Ссылка',
+        copiedMsg: 'Скопировано!',
+        netConnecting: 'Подключение к сети...',
+        netRoomReady: 'Комната создана! Передайте кодовое слово другу.',
+        netConnectedGuest: 'Подключено к комнате! Ожидайте старта от хоста...',
+        netPlayerJoined: 'Игрок подключился к комнате!',
+        netPlayerLeft: 'Игрок покинул комнату.',
+        netError: 'Не удалось подключиться. Проверьте код или сеть.',
+        waitHostStart: 'Ожидание запуска матча хостом...',
+        waitOtherShop: 'Ожидание покупок других игроков...',
         roundsLabel: 'Количество раундов',
         round1: '1 Раунд (Быстрая дуэль)',
         round3: '3 Раунда (Классика)',
@@ -691,7 +851,8 @@
         newMatchBtn: 'НОВЫЙ МАТЧ',
         buyBtn: 'Купить',
         ownedLabel: 'Есть',
-        typeHuman: 'Человек',
+        typeHuman: 'Игрок (Локально)',
+        typeRemote: 'Игрок (Онлайн)',
         typeEasy: 'Бот: Мазила',
         typeMed: 'Бот: Стрелок',
         typeHard: 'Бот: Киборг',
@@ -740,6 +901,25 @@
       },
       en: {
         subtitle: '«The Mother of All Games» — HTML5 Retro Artillery',
+        tabLocal: '🎮 Local Game / Bots',
+        tabOnline: '🌐 Online Room (Code Word)',
+        createRoomTitle: '1. Create Room (Host)',
+        joinRoomTitle: '2. Join via Code Word',
+        nickPlaceholder: 'Your Callsign',
+        codePlaceholder: 'CODE (e.g. TANKZ)',
+        createBtn: 'Create',
+        joinBtn: 'Join',
+        copyCodeBtn: 'Code',
+        copyLinkBtn: 'Link',
+        copiedMsg: 'Copied!',
+        netConnecting: 'Connecting to network...',
+        netRoomReady: 'Room created! Share the code word with your friend.',
+        netConnectedGuest: 'Connected to room! Waiting for host to start...',
+        netPlayerJoined: 'Player joined the room!',
+        netPlayerLeft: 'Player left the room.',
+        netError: 'Connection failed. Check code word or network.',
+        waitHostStart: 'Waiting for host to launch match...',
+        waitOtherShop: 'Waiting for other players to finish shopping...',
         roundsLabel: 'Number of Rounds',
         round1: '1 Round (Quick Duel)',
         round3: '3 Rounds (Classic)',
@@ -779,7 +959,8 @@
         newMatchBtn: 'NEW MATCH',
         buyBtn: 'Buy',
         ownedLabel: 'Owned',
-        typeHuman: 'Human',
+        typeHuman: 'Human (Local)',
+        typeRemote: 'Human (Online)',
         typeEasy: 'Bot: Rookie',
         typeMed: 'Bot: Gunner',
         typeHard: 'Bot: Cyborg',
@@ -832,7 +1013,7 @@
       return I18N[currentLang];
     }
 
-    // ==================== AUDIO SYNTHESIZER (WEB AUDIO) ====================
+    // ==================== AUDIO SYNTHESIZER ====================
     class SoundFX {
       constructor() {
         this.ctx = null;
@@ -974,14 +1155,6 @@
     const BIOME_KEYS = ['random', 'mountains', 'forest', 'city', 'industrial', 'canyon'];
     const ACTIVE_BIOME_POOL = ['mountains', 'forest', 'city', 'industrial', 'canyon'];
 
-    // Pixel material IDs:
-    // 0: Air
-    // 1: Soil / Grass / Snow / Sand (crumbles down)
-    // 2: Rock / Asphalt / Reinforced Concrete (crumbles slowly or holds)
-    // 3: Building Facade / Steel / Wood Structure (holds until blasted)
-    // 4: Lit Window (visual accent, destructible)
-    // 5: Dark Window (destructible)
-    // 6: Tree Foliage (soft destructible)
     const MAT_AIR = 0;
     const MAT_SOIL = 1;
     const MAT_ROCK = 2;
@@ -1009,16 +1182,25 @@
       { id: 'repair', price: 300 }
     ];
 
-    // ==================== GAME STATE ====================
+    // ==================== GAME & NETWORK STATE ====================
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const canvasWrap = document.getElementById('canvasWrap');
 
-    // Pixel terrain buffers
-    const terrainMat = new Uint8Array(W * H); // Material ID
-    const terrainRGB = new Uint32Array(W * H); // Pre-baked ABGR pixel color
+    const terrainMat = new Uint8Array(W * H);
+    const terrainRGB = new Uint32Array(W * H);
     let terrainImgData = ctx.createImageData(W, H);
     let terrainDirty = true;
+
+    const net = {
+      mode: 'local', // 'local' | 'host' | 'guest'
+      peer: null,
+      roomCode: '',
+      hostConn: null,
+      guests: [], // [{ peerId, conn, name, slotIdx }]
+      myTankId: 0,
+      shopReadySet: new Set()
+    };
 
     let state = {
       phase: 'MENU',
@@ -1043,10 +1225,11 @@
       shopQueueIdx: 0,
       lastTimestamp: 0,
       dirtSettlingFrames: 0,
-      aimDragging: false
+      aimDragging: false,
+      lastAimSyncTime: 0
     };
 
-    // ==================== RESPONSIVE CANVAS SCALING (VERCEL FIT) ====================
+    // ==================== RESPONSIVE CANVAS SCALING ====================
     function fitCanvasToViewport() {
       if (!canvasWrap) return;
       const rect = canvasWrap.getBoundingClientRect();
@@ -1064,9 +1247,21 @@
       canvas.style.height = `${Math.floor(targetH)}px`;
     }
 
-    const resizeObserver = new ResizeObserver(() => fitCanvasToViewport());
-    resizeObserver.observe(canvasWrap);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => fitCanvasToViewport());
+      ro.observe(canvasWrap);
+    }
     window.addEventListener('resize', fitCanvasToViewport);
+
+    // ==================== SEEDED PRNG FOR DETERMINISTIC TERRAIN SYNC ====================
+    let rngSeed = 123456789;
+    function setSeed(seed) {
+      rngSeed = (seed >>> 0) || 987654321;
+    }
+    function seededRand() {
+      rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0;
+      return rngSeed / 4294967296;
+    }
 
     // ==================== PIXEL TERRAIN HELPERS ====================
     function packABGR(r, g, b, a = 255) {
@@ -1098,15 +1293,7 @@
       if (y < 0) return false;
       if (y >= H) return true;
       const m = terrainMat[y * W + x];
-      // Foliage lets projectiles pass through (unless napalm), tanks stand on solid ground/structures
       return m !== MAT_AIR && m !== MAT_FOLIAGE;
-    }
-
-    function isAnyMaterial(x, y) {
-      x = x | 0;
-      y = y | 0;
-      if (x < 0 || x >= W || y < 0 || y >= H) return false;
-      return terrainMat[y * W + x] !== MAT_AIR;
     }
 
     function getSurfaceY(x) {
@@ -1117,11 +1304,10 @@
       return H - 1;
     }
 
-    // ==================== BIOME & STRUCTURE GENERATORS ====================
     function fillRectMat(x0, y0, w, h, mat, r, g, b, noiseAmt = 8) {
       for (let y = y0; y < y0 + h; y++) {
         for (let x = x0; x < x0 + w; x++) {
-          const n = ((Math.random() - 0.5) * noiseAmt) | 0;
+          const n = ((seededRand() - 0.5) * noiseAmt) | 0;
           setPixel(x, y, mat,
             Math.max(0, Math.min(255, r + n)),
             Math.max(0, Math.min(255, g + n)),
@@ -1132,7 +1318,7 @@
     }
 
     function drawTree(baseX, baseY, scale = 1, conifer = false) {
-      const trunkH = Math.round((18 + Math.random() * 14) * scale);
+      const trunkH = Math.round((18 + seededRand() * 14) * scale);
       const trunkW = Math.max(3, Math.round(4 * scale));
       fillRectMat(baseX - (trunkW >> 1), baseY - trunkH, trunkW, trunkH + 2, MAT_STRUCT, 92, 58, 33, 14);
 
@@ -1145,18 +1331,18 @@
           for (let dy = 0; dy < layerH; dy++) {
             const span = Math.round((dy / layerH) * halfW);
             for (let dx = -span; dx <= span; dx++) {
-              const shade = ((Math.random() - 0.5) * 20) | 0;
+              const shade = ((seededRand() - 0.5) * 20) | 0;
               setPixel(baseX + dx, ly - layerH + dy, MAT_FOLIAGE, 24 + shade, 82 + shade, 42 + shade);
             }
           }
         }
       } else {
-        const r = Math.round((15 + Math.random() * 8) * scale);
+        const r = Math.round((15 + seededRand() * 8) * scale);
         const cy = baseY - trunkH - Math.round(r * 0.45);
         for (let dy = -r; dy <= r; dy++) {
           for (let dx = -r; dx <= r; dx++) {
-            if (dx * dx + dy * dy <= r * r + (Math.random() * 18 - 9)) {
-              const shade = ((Math.random() - 0.5) * 24) | 0;
+            if (dx * dx + dy * dy <= r * r + (seededRand() * 18 - 9)) {
+              const shade = ((seededRand() - 0.5) * 24) | 0;
               setPixel(baseX + dx, cy + dy, MAT_FOLIAGE, 38 + shade, 118 + shade, 46 + shade);
             }
           }
@@ -1165,13 +1351,11 @@
     }
 
     function drawCactus(baseX, baseY) {
-      const h = 24 + ((Math.random() * 16) | 0);
+      const h = 24 + ((seededRand() * 16) | 0);
       fillRectMat(baseX - 2, baseY - h, 5, h + 2, MAT_STRUCT, 45, 130, 55, 12);
-      // Left arm
       const armY1 = baseY - ((h * 0.65) | 0);
       fillRectMat(baseX - 9, armY1, 7, 4, MAT_STRUCT, 45, 130, 55, 10);
       fillRectMat(baseX - 9, armY1 - 9, 4, 10, MAT_STRUCT, 45, 130, 55, 10);
-      // Right arm
       const armY2 = baseY - ((h * 0.48) | 0);
       fillRectMat(baseX + 3, armY2, 7, 4, MAT_STRUCT, 45, 130, 55, 10);
       fillRectMat(baseX + 6, armY2 - 10, 4, 11, MAT_STRUCT, 45, 130, 55, 10);
@@ -1186,37 +1370,25 @@
         [38, 48, 66],
         [64, 70, 84]
       ];
-      const [br, bg, bb] = palette[(Math.random() * palette.length) | 0];
+      const [br, bg, bb] = palette[(seededRand() * palette.length) | 0];
 
-      // Main concrete/glass tower
       fillRectMat(x0, topY, width, actualH, MAT_STRUCT, br, bg, bb, 8);
-
-      // Roof parapet
       fillRectMat(x0 - 2, topY - 4, width + 4, 5, MAT_ROCK, br + 22, bg + 22, bb + 24, 6);
 
-      // Optional spire/antenna on taller towers
-      if (height > 185 && Math.random() < 0.65) {
+      if (height > 185 && seededRand() < 0.65) {
         const midX = x0 + (width >> 1);
         fillRectMat(midX - 1, topY - 28, 3, 24, MAT_ROCK, 140, 150, 165, 5);
         setPixel(midX, topY - 30, MAT_WIN_LIT, 255, 60, 60);
         setPixel(midX, topY - 29, MAT_WIN_LIT, 255, 60, 60);
       }
 
-      // Windows grid
-      const winW = 6;
-      const winH = 8;
-      const padX = 11;
-      const padY = 14;
-      for (let wy = topY + 10; wy < groundY - 14; wy += padY) {
-        for (let wx = x0 + 7; wx < x0 + width - 9; wx += padX) {
-          const lit = Math.random() < 0.42;
-          for (let dy = 0; dy < winH; dy++) {
-            for (let dx = 0; dx < winW; dx++) {
-              if (lit) {
-                setPixel(wx + dx, wy + dy, MAT_WIN_LIT, 252, 224, 120);
-              } else {
-                setPixel(wx + dx, wy + dy, MAT_WIN_DARK, 20, 26, 38);
-              }
+      for (let wy = topY + 10; wy < groundY - 14; wy += 14) {
+        for (let wx = x0 + 7; wx < x0 + width - 9; wx += 11) {
+          const lit = seededRand() < 0.42;
+          for (let dy = 0; dy < 8; dy++) {
+            for (let dx = 0; dx < 6; dx++) {
+              if (lit) setPixel(wx + dx, wy + dy, MAT_WIN_LIT, 252, 224, 120);
+              else setPixel(wx + dx, wy + dy, MAT_WIN_DARK, 20, 26, 38);
             }
           }
         }
@@ -1224,21 +1396,16 @@
     }
 
     function drawBunkerAndFactory(groundHeights) {
-      // Concrete Bunker on left-center
       const bx = 260;
       const by = groundHeights[bx + 45];
       fillRectMat(bx, by - 36, 95, 42, MAT_ROCK, 108, 114, 120, 10);
-      // Sloped roof cap
       fillRectMat(bx + 10, by - 46, 75, 10, MAT_ROCK, 122, 128, 134, 8);
-      // Dark embrasure slit
       fillRectMat(bx + 18, by - 26, 58, 7, MAT_WIN_DARK, 18, 20, 24, 4);
 
-      // Industrial Factory with sawtooth roof & smokestacks on right-center
       const fx = 720;
       const fw = 175;
       const fy = groundHeights[fx + 85];
       fillRectMat(fx, fy - 76, fw, 84, MAT_STRUCT, 116, 68, 56, 12);
-      // Sawtooth roof peaks
       for (let s = 0; s < 3; s++) {
         const sx = fx + s * 55;
         for (let dx = 0; dx < 55; dx++) {
@@ -1246,15 +1413,12 @@
           fillRectMat(sx + dx, fy - 76 - toothH, 1, toothH, MAT_STRUCT, 96, 56, 48, 8);
         }
       }
-      // Factory windows
       for (let wx = fx + 14; wx < fx + fw - 20; wx += 24) {
         fillRectMat(wx, fy - 54, 12, 22, MAT_WIN_LIT, 245, 195, 95, 10);
       }
-      // Two tall smokestacks
       fillRectMat(fx + fw - 38, fy - 138, 12, 64, MAT_ROCK, 88, 92, 98, 10);
       fillRectMat(fx + fw - 18, fy - 124, 11, 50, MAT_ROCK, 88, 92, 98, 10);
 
-      // Fuel/Storage Tanks on far side
       const tx = 480;
       const ty = groundHeights[tx + 30];
       fillRectMat(tx, ty - 42, 62, 46, MAT_STRUCT, 148, 156, 166, 8);
@@ -1265,34 +1429,27 @@
       state.stars = [];
       for (let i = 0; i < count; i++) {
         state.stars.push({
-          x: Math.random() * W,
-          y: Math.random() * (H * 0.62),
-          size: Math.random() < 0.25 ? 2 : 1,
-          alpha: 0.35 + Math.random() * 0.65
+          x: seededRand() * W,
+          y: seededRand() * (H * 0.62),
+          size: seededRand() < 0.25 ? 2 : 1,
+          alpha: 0.35 + seededRand() * 0.65
         });
       }
     }
 
-    function generateTerrain() {
+    function generateTerrain(biomeName, seedVal) {
+      setSeed(seedVal);
+      state.currentBiome = biomeName;
       terrainMat.fill(MAT_AIR);
       terrainRGB.fill(0);
 
-      // Pick biome
-      if (state.selectedBiome === 'random') {
-        const pool = ACTIVE_BIOME_POOL.filter(b => b !== state.currentBiome);
-        state.currentBiome = pool[(Math.random() * pool.length) | 0];
-      } else {
-        state.currentBiome = state.selectedBiome;
-      }
-
-      const biome = state.currentBiome;
       const heights = new Float32Array(W);
 
-      if (biome === 'mountains') {
+      if (biomeName === 'mountains') {
         generateStars(35);
-        const p1 = Math.random() * Math.PI * 2;
-        const p2 = Math.random() * Math.PI * 2;
-        const p3 = Math.random() * Math.PI * 2;
+        const p1 = seededRand() * Math.PI * 2;
+        const p2 = seededRand() * Math.PI * 2;
+        const p3 = seededRand() * Math.PI * 2;
         for (let x = 0; x < W; x++) {
           const nx = x / W;
           let h = 425
@@ -1305,9 +1462,8 @@
           const topY = heights[x] | 0;
           for (let y = topY; y < H; y++) {
             const depth = y - topY;
-            const n = ((Math.random() - 0.5) * 16) | 0;
+            const n = ((seededRand() - 0.5) * 16) | 0;
             if (topY < 325 && depth < 14 + (325 - topY) * 0.16) {
-              // Snow caps on high peaks
               setPixel(x, y, MAT_SOIL, 236 + n, 244 + n, 252);
             } else if (depth < 7) {
               setPixel(x, y, MAT_SOIL, 56 + n, 128 + n, 62 + n);
@@ -1318,16 +1474,15 @@
             }
           }
         }
-        // Alpine pines in valleys
         for (let x = 60; x < W - 60; x += 48) {
-          if (heights[x] > 410 && Math.random() < 0.72) {
-            drawTree(x, heights[x] | 0, 0.85 + Math.random() * 0.4, true);
+          if (heights[x] > 410 && seededRand() < 0.72) {
+            drawTree(x, heights[x] | 0, 0.85 + seededRand() * 0.4, true);
           }
         }
-      } else if (biome === 'forest') {
+      } else if (biomeName === 'forest') {
         generateStars(12);
-        const p1 = Math.random() * Math.PI * 2;
-        const p2 = Math.random() * Math.PI * 2;
+        const p1 = seededRand() * Math.PI * 2;
+        const p2 = seededRand() * Math.PI * 2;
         for (let x = 0; x < W; x++) {
           const nx = x / W;
           let h = 475
@@ -1339,7 +1494,7 @@
           const topY = heights[x] | 0;
           for (let y = topY; y < H; y++) {
             const depth = y - topY;
-            const n = ((Math.random() - 0.5) * 16) | 0;
+            const n = ((seededRand() - 0.5) * 16) | 0;
             if (depth < 9) {
               setPixel(x, y, MAT_SOIL, 42 + n, 152 + n, 54 + n);
             } else if (depth < 75) {
@@ -1349,7 +1504,6 @@
             }
           }
         }
-        // Wooden ranger cabin in a clearing
         const cx = 560;
         const cy = heights[cx + 25] | 0;
         fillRectMat(cx, cy - 26, 52, 30, MAT_STRUCT, 128, 78, 42, 12);
@@ -1359,16 +1513,14 @@
         }
         fillRectMat(cx + 12, cy - 18, 10, 10, MAT_WIN_LIT, 250, 215, 110, 6);
 
-        // Dense mixed forest
         for (let x = 45; x < W - 45; x += 34) {
           if (Math.abs(x - (cx + 26)) < 52) continue;
-          if (Math.random() < 0.85) {
-            drawTree(x + ((Math.random() * 12 - 6) | 0), heights[x] | 0, 0.85 + Math.random() * 0.55, Math.random() < 0.45);
+          if (seededRand() < 0.85) {
+            drawTree(x + ((seededRand() * 12 - 6) | 0), heights[x] | 0, 0.85 + seededRand() * 0.55, seededRand() < 0.45);
           }
         }
-      } else if (biome === 'city') {
+      } else if (biomeName === 'city') {
         generateStars(75);
-        // Street level with subtle underpass/plaza variations
         const streetY = 565;
         for (let x = 0; x < W; x++) {
           heights[x] = streetY + Math.sin(x * 0.008) * 8;
@@ -1377,69 +1529,58 @@
           const topY = heights[x] | 0;
           for (let y = topY; y < H; y++) {
             const depth = y - topY;
-            const n = ((Math.random() - 0.5) * 10) | 0;
+            const n = ((seededRand() - 0.5) * 10) | 0;
             if (depth < 12) {
-              // Asphalt road + dashed yellow center line
               const isStripe = depth >= 4 && depth <= 6 && ((x % 36) < 18);
-              if (isStripe) {
-                setPixel(x, y, MAT_ROCK, 235, 190, 45);
-              } else {
-                setPixel(x, y, MAT_ROCK, 48 + n, 52 + n, 60 + n);
-              }
+              if (isStripe) setPixel(x, y, MAT_ROCK, 235, 190, 45);
+              else setPixel(x, y, MAT_ROCK, 48 + n, 52 + n, 60 + n);
             } else {
               setPixel(x, y, MAT_ROCK, 34 + n, 38 + n, 46 + n);
             }
           }
         }
 
-        // Skyscrapers across skyline
         let curX = 35;
         const towers = [];
         while (curX < W - 95) {
-          const bw = 64 + ((Math.random() * 44) | 0);
-          const bh = 95 + ((Math.random() * 215) | 0);
+          const bw = 64 + ((seededRand() * 44) | 0);
+          const bh = 95 + ((seededRand() * 215) | 0);
           const gy = heights[Math.min(W - 1, curX + (bw >> 1))] | 0;
           drawSkyscraper(curX, bw, gy, bh);
           towers.push({ x: curX, w: bw, topY: gy - bh });
-          curX += bw + 18 + ((Math.random() * 26) | 0);
+          curX += bw + 18 + ((seededRand() * 26) | 0);
         }
 
-        // Skybridge connecting two adjacent towers if close in height
         for (let i = 0; i < towers.length - 1; i++) {
           const t1 = towers[i];
           const t2 = towers[i + 1];
           const gap = t2.x - (t1.x + t1.w);
-          if (gap >= 16 && gap <= 42 && Math.abs(t1.topY - t2.topY) < 45 && Math.random() < 0.65) {
+          if (gap >= 16 && gap <= 42 && Math.abs(t1.topY - t2.topY) < 45 && seededRand() < 0.65) {
             const bridgeY = Math.max(t1.topY, t2.topY) + 38;
             fillRectMat(t1.x + t1.w, bridgeY, gap, 14, MAT_STRUCT, 76, 88, 108, 6);
             fillRectMat(t1.x + t1.w + 3, bridgeY + 4, gap - 6, 5, MAT_WIN_LIT, 240, 215, 120, 4);
           }
         }
-      } else if (biome === 'industrial') {
+      } else if (biomeName === 'industrial') {
         generateStars(25);
         for (let x = 0; x < W; x++) {
           const nx = x / W;
-          let h = 515 + Math.sin(nx * Math.PI * 3) * 28;
-          heights[x] = h;
+          heights[x] = 515 + Math.sin(nx * Math.PI * 3) * 28;
         }
         for (let x = 0; x < W; x++) {
           const topY = heights[x] | 0;
           for (let y = topY; y < H; y++) {
             const depth = y - topY;
-            const n = ((Math.random() - 0.5) * 14) | 0;
-            if (depth < 8) {
-              setPixel(x, y, MAT_ROCK, 92 + n, 96 + n, 92 + n);
-            } else if (depth < 55) {
-              setPixel(x, y, MAT_SOIL, 84 + n, 76 + n, 66 + n);
-            } else {
-              setPixel(x, y, MAT_ROCK, 62 + n, 64 + n, 70 + n);
-            }
+            const n = ((seededRand() - 0.5) * 14) | 0;
+            if (depth < 8) setPixel(x, y, MAT_ROCK, 92 + n, 96 + n, 92 + n);
+            else if (depth < 55) setPixel(x, y, MAT_SOIL, 84 + n, 76 + n, 66 + n);
+            else setPixel(x, y, MAT_ROCK, 62 + n, 64 + n, 70 + n);
           }
         }
         drawBunkerAndFactory(heights);
-      } else if (biome === 'canyon') {
+      } else {
+        // canyon
         generateStars(20);
-        // Stepped red-rock mesas and deep gorge
         for (let x = 0; x < W; x++) {
           let h = 510;
           if (x < 290) h = 365 + Math.sin(x * 0.03) * 12;
@@ -1453,7 +1594,7 @@
           const topY = heights[x] | 0;
           for (let y = topY; y < H; y++) {
             const band = ((y / 14) | 0) % 4;
-            const n = ((Math.random() - 0.5) * 14) | 0;
+            const n = ((seededRand() - 0.5) * 14) | 0;
             const strata = [
               [198, 102, 58],
               [176, 82, 46],
@@ -1463,7 +1604,6 @@
             setPixel(x, y, y - topY < 16 ? MAT_SOIL : MAT_ROCK, strata[0] + n, strata[1] + n, strata[2] + n);
           }
         }
-        // Natural sandstone arch spanning the central canyon!
         const archCenterX = 600;
         const archTopY = 425;
         for (let dx = -125; dx <= 125; dx++) {
@@ -1471,11 +1611,10 @@
           const archCurve = Math.round(norm * norm * 65);
           const thickness = 22 + Math.round(norm * norm * 18);
           for (let dy = 0; dy < thickness; dy++) {
-            const n = ((Math.random() - 0.5) * 14) | 0;
+            const n = ((seededRand() - 0.5) * 14) | 0;
             setPixel(archCenterX + dx, archTopY + archCurve + dy, MAT_ROCK, 188 + n, 92 + n, 52 + n);
           }
         }
-        // Cacti on mesas and canyon floor
         [110, 210, 500, 700, 980, 1090].forEach(cx => {
           drawCactus(cx, heights[cx] | 0);
         });
@@ -1517,7 +1656,6 @@
         for (let y = H - 2; y >= 1; y--) {
           const idx = y * W + x;
           const mat = terrainMat[idx];
-          // Only loose soil/snow/foliage crumbles; concrete/steel structures stay suspended unless undermined
           if (mat === MAT_SOIL || mat === MAT_FOLIAGE) {
             const belowIdx = (y + 1) * W + x;
             if (terrainMat[belowIdx] === MAT_AIR) {
@@ -1540,6 +1678,386 @@
       terrainDirty = false;
     }
 
+    // ==================== MULTIPLAYER (AMONG US CODE WORD ROOMS) ====================
+    function generateCodeWord() {
+      const words = [
+        'TANKZ', 'BLAST', 'NUKEZ', 'SHELL', 'ALPHA', 'BRAVO', 'COBRA',
+        'VIPER', 'TITAN', 'ORBIT', 'STORM', 'BLITZ', 'SPARK', 'FLAME',
+        'RADAR', 'MORTA', 'SCORC', 'HEAVY', 'STEEL', 'DELTA', 'OMEGA'
+      ];
+      const base = words[Math.floor(Math.random() * words.length)];
+      const digit = Math.floor(1 + Math.random() * 9);
+      return `${base}${digit}`;
+    }
+
+    function setNetStatus(text, color = 'var(--info)') {
+      const el = document.getElementById('netStatusText');
+      if (el) {
+        el.textContent = text;
+        el.style.color = color;
+      }
+    }
+
+    function teardownNetwork() {
+      if (net.peer) {
+        try { net.peer.destroy(); } catch (_) {}
+      }
+      net.peer = null;
+      net.hostConn = null;
+      net.guests = [];
+      net.roomCode = '';
+      net.mode = 'local';
+      net.myTankId = 0;
+      document.getElementById('roomCodeBox').style.display = 'none';
+      setNetStatus('');
+    }
+
+    function broadcastToGuests(msg) {
+      if (net.mode !== 'host') return;
+      for (const g of net.guests) {
+        if (g.conn && g.conn.open) {
+          try { g.conn.send(msg); } catch (_) {}
+        }
+      }
+    }
+
+    function sendToHost(msg) {
+      if (net.mode === 'guest' && net.hostConn && net.hostConn.open) {
+        try { net.hostConn.send(msg); } catch (_) {}
+      }
+    }
+
+    function syncLobbySlotsToGuests() {
+      if (net.mode !== 'host') return;
+      const slots = [];
+      for (let i = 0; i < 4; i++) {
+        const nameEl = document.getElementById(`pName_${i}`);
+        const typeEl = document.getElementById(`pType_${i}`);
+        if (nameEl && typeEl) {
+          slots.push({ name: nameEl.value, type: typeEl.value });
+        }
+      }
+      broadcastToGuests({
+        type: 'LOBBY_UPDATE',
+        slots,
+        biome: state.selectedBiome,
+        rounds: document.getElementById('cfgRounds').value,
+        money: document.getElementById('cfgStartMoney').value,
+        wind: document.getElementById('cfgWind').value
+      });
+    }
+
+    async function createOnlineRoom() {
+      sfx.playClick();
+      teardownNetwork();
+      setNetStatus(t().netConnecting, 'var(--accent)');
+
+      let PeerClass;
+      try {
+        PeerClass = await ensurePeerJS();
+      } catch (err) {
+        setNetStatus(t().netError, 'var(--danger)');
+        return;
+      }
+
+      const code = generateCodeWord();
+      const peerId = `scorch-room-${code}`;
+      const hostNick = document.getElementById('hostNickInput').value.trim() || t().defaultNames[0];
+
+      try {
+        const peer = new PeerClass(peerId);
+        net.peer = peer;
+        net.roomCode = code;
+        net.mode = 'host';
+        net.myTankId = 0;
+
+        peer.on('open', () => {
+          document.getElementById('roomCodeDisplay').textContent = code;
+          document.getElementById('roomCodeBox').style.display = 'flex';
+          setNetStatus(t().netRoomReady, 'var(--success)');
+
+          const n0 = document.getElementById('pName_0');
+          const t0 = document.getElementById('pType_0');
+          if (n0) n0.value = hostNick;
+          if (t0) t0.value = 'human';
+          syncLobbySlotsToGuests();
+        });
+
+        peer.on('connection', (conn) => {
+          conn.on('open', () => {
+            if (net.guests.length >= 3) {
+              conn.close();
+              return;
+            }
+            // Find first available non-host slot (prefer off or AI slot)
+            let slotIdx = -1;
+            for (let i = 1; i < 4; i++) {
+              const sel = document.getElementById(`pType_${i}`);
+              if (sel && sel.value !== 'remote') {
+                slotIdx = i;
+                break;
+              }
+            }
+            if (slotIdx === -1) {
+              conn.close();
+              return;
+            }
+
+            const guestEntry = { peerId: conn.peer, conn, name: `Guest ${slotIdx + 1}`, slotIdx };
+            net.guests.push(guestEntry);
+
+            const typeSel = document.getElementById(`pType_${slotIdx}`);
+            if (typeSel) typeSel.value = 'remote';
+
+            conn.send({ type: 'WELCOME', assignedSlot: slotIdx });
+            setNetStatus(t().netPlayerJoined, 'var(--success)');
+            syncLobbySlotsToGuests();
+          });
+
+          conn.on('data', (data) => handleHostReceivedData(conn, data));
+
+          conn.on('close', () => {
+            const idx = net.guests.findIndex(g => g.conn === conn);
+            if (idx !== -1) {
+              const removed = net.guests[idx];
+              net.guests.splice(idx, 1);
+              const typeSel = document.getElementById(`pType_${removed.slotIdx}`);
+              if (typeSel) typeSel.value = 'ai_easy';
+              setNetStatus(t().netPlayerLeft, 'var(--accent)');
+              syncLobbySlotsToGuests();
+            }
+          });
+        });
+
+        peer.on('error', () => {
+          setNetStatus(t().netError, 'var(--danger)');
+        });
+      } catch (e) {
+        setNetStatus(t().netError, 'var(--danger)');
+      }
+    }
+
+    async function joinOnlineRoom() {
+      sfx.playClick();
+      const rawCode = document.getElementById('joinCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!rawCode) return;
+
+      teardownNetwork();
+      setNetStatus(t().netConnecting, 'var(--accent)');
+
+      let PeerClass;
+      try {
+        PeerClass = await ensurePeerJS();
+      } catch (err) {
+        setNetStatus(t().netError, 'var(--danger)');
+        return;
+      }
+
+      const guestNick = document.getElementById('guestNickInput').value.trim() || t().defaultNames[1];
+      const hostPeerId = `scorch-room-${rawCode}`;
+
+      try {
+        const peer = new PeerClass();
+        net.peer = peer;
+        net.roomCode = rawCode;
+        net.mode = 'guest';
+
+        peer.on('open', () => {
+          const conn = peer.connect(hostPeerId, { reliable: true });
+          net.hostConn = conn;
+
+          conn.on('open', () => {
+            setNetStatus(t().netConnectedGuest, 'var(--success)');
+            conn.send({ type: 'HELLO', name: guestNick });
+            updateMenuControlsForRole();
+          });
+
+          conn.on('data', (data) => handleGuestReceivedData(data));
+
+          conn.on('close', () => {
+            setNetStatus(t().netPlayerLeft, 'var(--danger)');
+            net.mode = 'local';
+            updateMenuControlsForRole();
+          });
+
+          conn.on('error', () => {
+            setNetStatus(t().netError, 'var(--danger)');
+          });
+        });
+
+        peer.on('error', () => {
+          setNetStatus(t().netError, 'var(--danger)');
+        });
+      } catch (e) {
+        setNetStatus(t().netError, 'var(--danger)');
+      }
+    }
+
+    function handleHostReceivedData(conn, msg) {
+      if (!msg || typeof msg !== 'object') return;
+      const guest = net.guests.find(g => g.conn === conn);
+
+      if (msg.type === 'HELLO' && guest) {
+        guest.name = String(msg.name || guest.name).slice(0, 14);
+        const nameInp = document.getElementById(`pName_${guest.slotIdx}`);
+        if (nameInp) nameInp.value = guest.name;
+        syncLobbySlotsToGuests();
+      } else if (msg.type === 'GUEST_AIM' && guest) {
+        const tk = state.tanks.find(x => x.id === guest.slotIdx);
+        if (tk && getActiveTank()?.id === tk.id && state.phase === 'AIM') {
+          tk.angle = Math.max(0, Math.min(180, Number(msg.angle) || 60));
+          tk.power = Math.max(100, Math.min(1000, Number(msg.power) || 500));
+          if (msg.weapon) tk.selectedWeapon = msg.weapon;
+          updateHUD();
+          broadcastToGuests({ type: 'SYNC_AIM', tankId: tk.id, angle: tk.angle, power: tk.power, weapon: tk.selectedWeapon });
+        }
+      } else if (msg.type === 'GUEST_MOVE' && guest) {
+        const tk = state.tanks.find(x => x.id === guest.slotIdx);
+        if (tk && getActiveTank()?.id === tk.id && state.phase === 'AIM') {
+          executeMoveTank(tk, msg.dir === -1 ? -1 : 1);
+          broadcastToGuests({ type: 'SYNC_POS', tankId: tk.id, x: tk.x, y: tk.y, fuel: tk.fuel });
+        }
+      } else if (msg.type === 'GUEST_FIRE' && guest) {
+        const tk = state.tanks.find(x => x.id === guest.slotIdx);
+        if (tk && getActiveTank()?.id === tk.id && state.phase === 'AIM') {
+          tk.angle = Math.max(0, Math.min(180, Number(msg.angle) || 60));
+          tk.power = Math.max(100, Math.min(1000, Number(msg.power) || 500));
+          if (msg.weapon) tk.selectedWeapon = msg.weapon;
+          broadcastToGuests({
+            type: 'EXEC_FIRE',
+            tankId: tk.id,
+            angle: tk.angle,
+            power: tk.power,
+            weapon: tk.selectedWeapon
+          });
+          fireCurrentTank();
+        }
+      } else if (msg.type === 'GUEST_SHOP_DONE' && guest) {
+        const tk = state.tanks.find(x => x.id === guest.slotIdx);
+        if (tk && msg.inventory) {
+          tk.money = Number(msg.money) || 0;
+          tk.shield = Number(msg.shield) || 0;
+          tk.parachutes = Number(msg.parachutes) || 0;
+          tk.fuel = Number(msg.fuel) || 0;
+          tk.hp = Number(msg.hp) || tk.hp;
+          tk.inventory = { ...tk.inventory, ...msg.inventory };
+        }
+        net.shopReadySet.add(guest.slotIdx);
+        checkAllOnlineShopsReady();
+      }
+    }
+
+    function handleGuestReceivedData(msg) {
+      if (!msg || typeof msg !== 'object') return;
+
+      if (msg.type === 'WELCOME') {
+        net.myTankId = msg.assignedSlot;
+      } else if (msg.type === 'LOBBY_UPDATE') {
+        if (msg.slots) {
+          msg.slots.forEach((s, i) => {
+            const nEl = document.getElementById(`pName_${i}`);
+            const tEl = document.getElementById(`pType_${i}`);
+            if (nEl) nEl.value = s.name;
+            if (tEl) tEl.value = s.type;
+          });
+        }
+        if (msg.biome) {
+          state.selectedBiome = msg.biome;
+          renderBiomeSelector();
+        }
+      } else if (msg.type === 'START_ROUND') {
+        document.getElementById('menuOverlay').classList.add('hidden');
+        document.getElementById('shopOverlay').classList.add('hidden');
+        document.getElementById('summaryOverlay').classList.add('hidden');
+        fitCanvasToViewport();
+
+        state.round = msg.round;
+        state.totalRounds = msg.totalRounds;
+        state.wind = msg.wind;
+        generateTerrain(msg.biome, msg.seed);
+
+        state.tanks = msg.tanks;
+        state.turnOrder = msg.turnOrder;
+        state.turnIdx = msg.turnIdx;
+        state.projectiles = [];
+        state.particles = [];
+        state.napalmDrops = [];
+        state.floatingTexts = [];
+        state.planes = msg.planes || [];
+        state.crates = [];
+        state.activeSpeech = null;
+
+        // Apply exact spawn pads from host
+        for (const tk of state.tanks) {
+          deformTerrain(tk.x, tk.y - 6, 16, 'dig');
+        }
+
+        state.phase = 'AIM';
+        updateHUD();
+      } else if (msg.type === 'TURN_START') {
+        state.turnIdx = msg.turnIdx;
+        state.wind = msg.wind;
+        if (msg.tanksSync) {
+          msg.tanksSync.forEach(st => {
+            const localTk = state.tanks.find(x => x.id === st.id);
+            if (localTk) Object.assign(localTk, st);
+          });
+        }
+        if (msg.newPlane) {
+          state.planes.push(msg.newPlane);
+          sfx.playPlaneFlyby(msg.newPlane.isBomber);
+        }
+        state.phase = 'AIM';
+        updateHUD();
+      } else if (msg.type === 'SYNC_AIM') {
+        const tk = state.tanks.find(x => x.id === msg.tankId);
+        if (tk && tk.id !== net.myTankId) {
+          tk.angle = msg.angle;
+          tk.power = msg.power;
+          tk.selectedWeapon = msg.weapon;
+          updateHUD();
+        }
+      } else if (msg.type === 'SYNC_POS') {
+        const tk = state.tanks.find(x => x.id === msg.tankId);
+        if (tk) {
+          tk.x = msg.x;
+          tk.y = msg.y;
+          tk.fuel = msg.fuel;
+          updateHUD();
+        }
+      } else if (msg.type === 'EXEC_FIRE') {
+        const tk = state.tanks.find(x => x.id === msg.tankId);
+        if (tk) {
+          tk.angle = msg.angle;
+          tk.power = msg.power;
+          tk.selectedWeapon = msg.weapon;
+          fireCurrentTank();
+        }
+      } else if (msg.type === 'ROUND_END') {
+        if (msg.tanksSync) {
+          msg.tanksSync.forEach(st => {
+            const localTk = state.tanks.find(x => x.id === st.id);
+            if (localTk) Object.assign(localTk, st);
+          });
+        }
+        endRound();
+      }
+    }
+
+    function updateMenuControlsForRole() {
+      const isGuest = net.mode === 'guest';
+      const startBtn = document.getElementById('btnStartGame');
+      startBtn.disabled = isGuest;
+      startBtn.textContent = isGuest ? t().waitHostStart : t().startBtn;
+
+      for (let i = 0; i < 4; i++) {
+        const nEl = document.getElementById(`pName_${i}`);
+        const tEl = document.getElementById(`pType_${i}`);
+        if (nEl) nEl.disabled = isGuest;
+        if (tEl) tEl.disabled = isGuest;
+      }
+    }
+
     // ==================== MENU & LOCALIZATION UI ====================
     function renderBiomeSelector() {
       const grid = document.getElementById('biomeGrid');
@@ -1552,9 +2070,11 @@
         btn.className = 'biome-chip' + (state.selectedBiome === key ? ' active' : '');
         btn.innerHTML = `<span>${b.icon}</span><span>${b.name}</span>`;
         btn.onclick = () => {
+          if (net.mode === 'guest') return;
           sfx.playClick();
           state.selectedBiome = key;
           renderBiomeSelector();
+          syncLobbySlotsToGuests();
         };
         grid.appendChild(btn);
       });
@@ -1570,7 +2090,6 @@
       for (let i = 0; i < 4; i++) {
         const prevSelect = existingRows[i]?.querySelector('select')?.value || prevTypes[i];
         const prevInput = existingRows[i]?.querySelector('input')?.value;
-        // Update default names cleanly when switching language if user hasn't typed a custom one
         const isDefaultRu = I18N.ru.defaultNames.includes(prevInput);
         const isDefaultEn = I18N.en.defaultNames.includes(prevInput);
         const displayName = (!prevInput || isDefaultRu || isDefaultEn) ? tr.defaultNames[i] : prevInput;
@@ -1582,29 +2101,42 @@
           <input type="text" id="pName_${i}" value="${displayName}" maxlength="14" />
           <select id="pType_${i}">
             <option value="human" ${prevSelect === 'human' ? 'selected' : ''}>${tr.typeHuman}</option>
+            <option value="remote" ${prevSelect === 'remote' ? 'selected' : ''}>${tr.typeRemote}</option>
             <option value="ai_easy" ${prevSelect === 'ai_easy' ? 'selected' : ''}>${tr.typeEasy}</option>
             <option value="ai_med" ${prevSelect === 'ai_med' ? 'selected' : ''}>${tr.typeMed}</option>
             <option value="ai_hard" ${prevSelect === 'ai_hard' ? 'selected' : ''}>${tr.typeHard}</option>
             <option value="off" ${prevSelect === 'off' ? 'selected' : ''}>${tr.typeOff}</option>
           </select>
         `;
+        row.querySelector('input').addEventListener('input', syncLobbySlotsToGuests);
+        row.querySelector('select').addEventListener('change', syncLobbySlotsToGuests);
         container.appendChild(row);
       }
+      updateMenuControlsForRole();
     }
 
     function applyLanguage() {
       const tr = t();
       document.documentElement.lang = currentLang;
 
-      // Inverse flag rule:
-      // When Russian is active -> show UK flag (to switch to English)
-      // When English is active -> show Russian flag (to switch to Russian)
       const flagBtn = document.getElementById('btnLangToggle');
       const flagIcon = document.getElementById('langFlagIcon');
       flagIcon.innerHTML = currentLang === 'ru' ? SVG_FLAG_UK : SVG_FLAG_RU;
       flagBtn.title = tr.switchTitle;
 
       document.getElementById('menuSubtitle').textContent = tr.subtitle;
+      document.getElementById('tabLocal').textContent = tr.tabLocal;
+      document.getElementById('tabOnline').textContent = tr.tabOnline;
+      document.getElementById('lblCreateRoom').textContent = tr.createRoomTitle;
+      document.getElementById('lblJoinRoom').textContent = tr.joinRoomTitle;
+      document.getElementById('hostNickInput').placeholder = tr.nickPlaceholder;
+      document.getElementById('guestNickInput').placeholder = tr.nickPlaceholder;
+      document.getElementById('joinCodeInput').placeholder = tr.codePlaceholder;
+      document.getElementById('btnCreateRoom').textContent = tr.createBtn;
+      document.getElementById('btnJoinRoom').textContent = tr.joinBtn;
+      document.getElementById('btnCopyCode').textContent = tr.copyCodeBtn;
+      document.getElementById('btnCopyLink').textContent = tr.copyLinkBtn;
+
       document.getElementById('lblRounds').textContent = tr.roundsLabel;
       document.getElementById('optRound1').textContent = tr.round1;
       document.getElementById('optRound3').textContent = tr.round3;
@@ -1622,7 +2154,6 @@
       document.getElementById('optWindCalm').textContent = tr.windCalm;
 
       document.getElementById('lblBiomeSelect').textContent = tr.biomeSelectLabel;
-      document.getElementById('btnStartGame').textContent = tr.startBtn;
       document.getElementById('btnMenu').textContent = tr.menuBtn;
       document.getElementById('lblAngle').textContent = tr.angleLabel;
       document.getElementById('lblPower').textContent = tr.powerLabel;
@@ -1647,6 +2178,39 @@
       currentLang = currentLang === 'ru' ? 'en' : 'ru';
       try { localStorage.setItem('scorch_lang', currentLang); } catch (_) {}
       applyLanguage();
+    };
+
+    document.getElementById('tabLocal').onclick = () => {
+      sfx.playClick();
+      teardownNetwork();
+      document.getElementById('tabLocal').classList.add('active');
+      document.getElementById('tabOnline').classList.remove('active');
+      document.getElementById('onlineLobbySection').classList.add('hidden');
+      updateMenuControlsForRole();
+    };
+
+    document.getElementById('tabOnline').onclick = () => {
+      sfx.playClick();
+      document.getElementById('tabOnline').classList.add('active');
+      document.getElementById('tabLocal').classList.remove('active');
+      document.getElementById('onlineLobbySection').classList.remove('hidden');
+    };
+
+    document.getElementById('btnCreateRoom').onclick = createOnlineRoom;
+    document.getElementById('btnJoinRoom').onclick = joinOnlineRoom;
+
+    document.getElementById('btnCopyCode').onclick = () => {
+      if (!net.roomCode) return;
+      navigator.clipboard?.writeText(net.roomCode).catch(() => {});
+      setNetStatus(`${t().copiedMsg} (${net.roomCode})`, 'var(--success)');
+    };
+
+    document.getElementById('btnCopyLink').onclick = () => {
+      if (!net.roomCode) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('room', net.roomCode);
+      navigator.clipboard?.writeText(url.toString()).catch(() => {});
+      setNetStatus(t().copiedMsg, 'var(--success)');
     };
 
     // ==================== TANKS, SPAWN & MATCH SETUP ====================
@@ -1688,7 +2252,16 @@
       };
     }
 
+    function canControlTank(tank) {
+      if (!tank || !tank.alive || state.phase !== 'AIM') return false;
+      if (net.mode === 'local') return tank.type === 'human';
+      if (net.mode === 'host') return tank.id === 0 && tank.type === 'human';
+      if (net.mode === 'guest') return tank.id === net.myTankId;
+      return false;
+    }
+
     function startNewMatch() {
+      if (net.mode === 'guest') return;
       sfx.init();
       sfx.playClick();
 
@@ -1721,7 +2294,6 @@
     }
 
     function findSafeSpawnX(slotCenter, slotHalfWidth) {
-      // Scan candidate X positions in the tank's sector to avoid tight narrow walls or buried spots
       let bestX = slotCenter;
       let bestScore = -99999;
       for (let cand = slotCenter - slotHalfWidth; cand <= slotCenter + slotHalfWidth; cand += 8) {
@@ -1741,7 +2313,16 @@
     }
 
     function beginRound() {
-      generateTerrain();
+      if (net.mode === 'guest') return;
+
+      let chosenBiome = state.selectedBiome;
+      if (chosenBiome === 'random') {
+        const pool = ACTIVE_BIOME_POOL.filter(b => b !== state.currentBiome);
+        chosenBiome = pool[Math.floor(Math.random() * pool.length)];
+      }
+      const roundSeed = (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0;
+      generateTerrain(chosenBiome, roundSeed);
+
       state.projectiles = [];
       state.particles = [];
       state.napalmDrops = [];
@@ -1764,7 +2345,6 @@
         const spawnX = findSafeSpawnX(rawX, 45);
         const surfY = getSurfaceY(spawnX);
 
-        // Carve a small level pad so tank sits cleanly on roofs or hills
         deformTerrain(spawnX, surfY - 8, 16, 'dig');
 
         tank.x = spawnX;
@@ -1789,7 +2369,22 @@
 
       if (Math.random() < 0.5) spawnRandomPlane();
 
-      startTurn();
+      if (net.mode === 'host') {
+        broadcastToGuests({
+          type: 'START_ROUND',
+          round: state.round,
+          totalRounds: state.totalRounds,
+          biome: chosenBiome,
+          seed: roundSeed,
+          wind: state.wind,
+          tanks: state.tanks,
+          turnOrder: state.turnOrder,
+          turnIdx: state.turnIdx,
+          planes: state.planes
+        });
+      }
+
+      startTurn(true);
     }
 
     function getActiveTank() {
@@ -1797,9 +2392,14 @@
       return state.tanks[state.turnOrder[state.turnIdx]];
     }
 
-    function startTurn() {
+    function startTurn(isInitial = false) {
+      if (net.mode === 'guest') return;
+
       const aliveTanks = state.tanks.filter(tk => tk.alive);
       if (aliveTanks.length <= 1) {
+        if (net.mode === 'host') {
+          broadcastToGuests({ type: 'ROUND_END', tanksSync: state.tanks });
+        }
         endRound();
         return;
       }
@@ -1810,18 +2410,33 @@
         guard++;
       }
 
-      if (state.windMode === 'dynamic') {
+      if (!isInitial && state.windMode === 'dynamic') {
         const delta = Math.round((Math.random() * 2 - 1) * 14);
         state.wind = Math.max(-55, Math.min(55, state.wind + delta));
       }
 
-      if (state.planes.length === 0 && Math.random() < 0.38) {
-        spawnRandomPlane();
+      let spawnedPlane = null;
+      if (!isInitial && state.planes.length === 0 && Math.random() < 0.38) {
+        spawnedPlane = spawnRandomPlane();
       }
 
       const active = getActiveTank();
       if (!active.inventory[active.selectedWeapon] || active.inventory[active.selectedWeapon] <= 0) {
         active.selectedWeapon = 'baby_missile';
+      }
+
+      if (net.mode === 'host' && !isInitial) {
+        broadcastToGuests({
+          type: 'TURN_START',
+          turnIdx: state.turnIdx,
+          wind: state.wind,
+          tanksSync: state.tanks.map(tk => ({
+            id: tk.id, x: tk.x, y: tk.y, hp: tk.hp, shield: tk.shield,
+            alive: tk.alive, money: tk.money, score: tk.score, kills: tk.kills,
+            fuel: tk.fuel, parachutes: tk.parachutes, inventory: tk.inventory
+          })),
+          newPlane: spawnedPlane
+        });
       }
 
       updateHUD();
@@ -1835,11 +2450,12 @@
     }
 
     function advanceTurn() {
+      if (net.mode === 'guest') return;
       state.turnIdx = (state.turnIdx + 1) % state.turnOrder.length;
-      startTurn();
+      startTurn(false);
     }
 
-    // ==================== PLANES & WIND-DRIFTING LOOT CRATES ====================
+    // ==================== PLANES & CRATES ====================
     function spawnRandomPlane() {
       const dir = Math.random() < 0.5 ? 1 : -1;
       const isBomber = Math.random() < 0.52;
@@ -1854,15 +2470,16 @@
         dropX = Math.max(120, Math.min(W - 120, pick.x + (Math.random() - 0.5) * 210));
       }
 
-      state.planes.push({
+      const planeObj = {
         x, y, vx: speed, dir,
         isBomber,
         dropped: false,
         dropX,
         propPhase: 0
-      });
-
+      };
+      state.planes.push(planeObj);
       sfx.playPlaneFlyby(isBomber);
+      return planeObj;
     }
 
     function updatePlanesAndCrates(dt) {
@@ -1876,9 +2493,7 @@
           if (passed) {
             p.dropped = true;
             if (p.isBomber) {
-              const bombPool = ['missile', 'napalm', 'dirt_ball'];
-              const wId = bombPool[Math.floor(Math.random() * bombPool.length)];
-              const wSpec = WEAPONS.find(w => w.id === wId) || WEAPONS[1];
+              const wSpec = WEAPONS[1]; // Warhead
               state.projectiles.push({
                 x: p.x,
                 y: p.y + 12,
@@ -1891,15 +2506,7 @@
               });
             } else {
               const tr = t();
-              const lootTypes = [
-                { kind: 'cash', amount: 450, label: `${tr.loot.cash} +$450`, color: '#22c55e' },
-                { kind: 'repair', amount: 40, label: `${tr.loot.repair} +40 HP`, color: '#38bdf8' },
-                { kind: 'shield', amount: 60, label: `${tr.loot.shield} +60`, color: '#818cf8' },
-                { kind: 'kit', amount: 1, label: tr.loot.kit, color: '#fbbf24' },
-                { kind: 'nuke', amount: 1, label: tr.loot.nuke, color: '#f43f5e' },
-                { kind: 'funky', amount: 1, label: tr.loot.funky, color: '#c084fc' }
-              ];
-              const loot = lootTypes[Math.floor(Math.random() * lootTypes.length)];
+              const loot = { kind: 'cash', amount: 450, label: `${tr.loot.cash} +$450`, color: '#22c55e' };
               state.crates.push({
                 x: p.x,
                 y: p.y + 14,
@@ -1907,7 +2514,7 @@
                 vy: 15,
                 landed: false,
                 loot,
-                sway: Math.random() * Math.PI * 2
+                sway: 0
               });
             }
           }
@@ -1956,20 +2563,12 @@
     function grantCrateLoot(tank, crate, fromExplosion) {
       const loot = crate.loot;
       const tr = t();
-      if (loot.kind === 'cash') {
-        tank.money += loot.amount;
-      } else if (loot.kind === 'repair') {
-        tank.hp = Math.min(tank.maxHp, tank.hp + loot.amount);
-      } else if (loot.kind === 'shield') {
-        tank.shield += loot.amount;
-      } else if (loot.kind === 'kit') {
-        tank.fuel += 60;
-        tank.parachutes += 1;
-      } else if (loot.kind === 'nuke') {
-        tank.inventory.baby_nuke = (tank.inventory.baby_nuke || 0) + 1;
-      } else if (loot.kind === 'funky') {
-        tank.inventory.funky_bomb = (tank.inventory.funky_bomb || 0) + 1;
-      }
+      if (loot.kind === 'cash') tank.money += loot.amount;
+      else if (loot.kind === 'repair') tank.hp = Math.min(tank.maxHp, tank.hp + loot.amount);
+      else if (loot.kind === 'shield') tank.shield += loot.amount;
+      else if (loot.kind === 'kit') { tank.fuel += 60; tank.parachutes += 1; }
+      else if (loot.kind === 'nuke') tank.inventory.baby_nuke = (tank.inventory.baby_nuke || 0) + 1;
+      else if (loot.kind === 'funky') tank.inventory.funky_bomb = (tank.inventory.funky_bomb || 0) + 1;
 
       sfx.playLootPickup();
       const prefix = fromExplosion ? tr.crateOpened : tr.crateCollected;
@@ -2002,7 +2601,7 @@
     }
 
     function runAITurn(tank) {
-      if (state.phase !== 'AI_THINK') return;
+      if (state.phase !== 'AI_THINK' || net.mode === 'guest') return;
 
       const enemies = state.tanks.filter(tk => tk.alive && tk.id !== tank.id);
       if (enemies.length === 0) {
@@ -2060,6 +2659,16 @@
 
       tank.aiMemory.shotsAtTarget += 1;
       updateHUD();
+
+      if (net.mode === 'host') {
+        broadcastToGuests({
+          type: 'EXEC_FIRE',
+          tankId: tank.id,
+          angle: tank.angle,
+          power: tank.power,
+          weapon: tank.selectedWeapon
+        });
+      }
       fireCurrentTank();
     }
 
@@ -2112,11 +2721,8 @@
     function triggerExplosion(x, y, radius, maxDamage, ownerId, weaponType) {
       sfx.playExplosion(radius);
 
-      if (weaponType === 'dirt') {
-        deformTerrain(x, y, radius, 'add');
-      } else {
-        deformTerrain(x, y, radius, 'dig');
-      }
+      if (weaponType === 'dirt') deformTerrain(x, y, radius, 'add');
+      else deformTerrain(x, y, radius, 'dig');
 
       const count = Math.min(75, Math.round(radius * 1.15));
       for (let i = 0; i < count; i++) {
@@ -2304,11 +2910,8 @@
           n.y = getSurfaceY(n.x) - 1;
         }
 
-        // Scorch terrain & burn tree foliage
-        if (Math.random() < 0.35) {
-          deformTerrain(n.x, n.y + 1, 4, 'dig');
-        }
-        // Burn nearby foliage pixels
+        if (Math.random() < 0.35) deformTerrain(n.x, n.y + 1, 4, 'dig');
+
         for (let fy = -6; fy <= 6; fy++) {
           for (let fx = -6; fx <= 6; fx++) {
             const px = (n.x + fx) | 0;
@@ -2380,7 +2983,7 @@
         if (ft.life <= 0) state.floatingTexts.splice(i, 1);
       }
 
-      if (state.phase === 'PROJECTILE') {
+      if (state.phase === 'PROJECTILE' && net.mode !== 'guest') {
         const anyTankFalling = state.tanks.some(tk => tk.alive && tk.falling);
         if (state.projectiles.length === 0 && state.napalmDrops.length === 0 && !anyTankFalling) {
           advanceTurn();
@@ -2410,7 +3013,6 @@
         grad.addColorStop(0.6, '#382a32');
         grad.addColorStop(1, '#6b4e46');
       } else {
-        // canyon
         grad.addColorStop(0, '#1a1026');
         grad.addColorStop(0.55, '#6e2c2b');
         grad.addColorStop(1, '#d97736');
@@ -2419,13 +3021,11 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Stars
       for (const s of state.stars) {
         ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
         ctx.fillRect(s.x, s.y, s.size, s.size);
       }
 
-      // Moon in city or sun/moon in other biomes
       if (b === 'city') {
         ctx.fillStyle = '#fef9c3';
         ctx.beginPath();
@@ -2445,7 +3045,6 @@
       if (terrainDirty) rebuildTerrainImageData();
       ctx.putImageData(terrainImgData, 0, 0);
 
-      // Wind indicator arrow at top center
       if (state.wind !== 0) {
         const cx = W / 2;
         const cy = 22;
@@ -2467,7 +3066,6 @@
         ctx.fill();
       }
 
-      // Planes
       for (const p of state.planes) {
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -2496,9 +3094,6 @@
         ctx.fillStyle = '#38bdf8';
         ctx.fillRect(4, -5, 10, 4);
 
-        ctx.fillStyle = '#64748b';
-        ctx.fillRect(-6, 1, 14, 4);
-
         const propH = Math.sin(p.propPhase) * 11;
         ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 2;
@@ -2521,7 +3116,6 @@
         ctx.restore();
       }
 
-      // Parachute Crates
       for (const c of state.crates) {
         ctx.save();
         ctx.translate(c.x, c.y);
@@ -2548,15 +3142,9 @@
         ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(-8, -8, 16, 16);
-        ctx.beginPath();
-        ctx.moveTo(-8, -8);
-        ctx.lineTo(8, 8);
-        ctx.stroke();
-
         ctx.restore();
       }
 
-      // Tanks
       const activeTank = getActiveTank();
       for (const tk of state.tanks) {
         if (!tk.alive) continue;
@@ -2592,7 +3180,6 @@
         ctx.beginPath();
         ctx.arc(0, -7, 7, Math.PI, 0);
         ctx.fill();
-
         ctx.fillRect(-12, -7, 24, 7);
 
         ctx.fillStyle = '#1e293b';
@@ -2630,7 +3217,6 @@
         ctx.restore();
       }
 
-      // Projectiles & Trails
       for (const p of state.projectiles) {
         if (p.trail.length > 1) {
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
@@ -2646,7 +3232,6 @@
         ctx.fill();
       }
 
-      // Napalm Fire
       for (const n of state.napalmDrops) {
         ctx.fillStyle = Math.random() < 0.5 ? '#f97316' : '#facc15';
         ctx.beginPath();
@@ -2654,7 +3239,6 @@
         ctx.fill();
       }
 
-      // Explosion Particles
       for (const pt of state.particles) {
         ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
         ctx.fillStyle = pt.color;
@@ -2662,7 +3246,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // Floating Texts
       ctx.font = 'bold 13px Courier New';
       ctx.textAlign = 'center';
       for (const ft of state.floatingTexts) {
@@ -2672,7 +3255,6 @@
         ctx.fillText(ft.text, ft.x, ft.y);
       }
 
-      // Speech Bubble
       if (state.activeSpeech) {
         const speaker = state.tanks.find(tk => tk.id === state.activeSpeech.tankId);
         if (speaker && speaker.alive) {
@@ -2754,41 +3336,68 @@
         }
       }
 
-      const isHumanTurn = state.phase === 'AIM' && active.type === 'human';
-      document.getElementById('btnFire').disabled = !isHumanTurn;
-      document.getElementById('btnMoveLeft').disabled = !isHumanTurn || active.fuel <= 0;
-      document.getElementById('btnMoveRight').disabled = !isHumanTurn || active.fuel <= 0;
-      sel.disabled = !isHumanTurn;
+      const myTurn = canControlTank(active);
+      document.getElementById('btnFire').disabled = !myTurn;
+      document.getElementById('btnMoveLeft').disabled = !myTurn || active.fuel <= 0;
+      document.getElementById('btnMoveRight').disabled = !myTurn || active.fuel <= 0;
+      sel.disabled = !myTurn;
+    }
+
+    function syncAimNetwork(active) {
+      const now = performance.now();
+      if (now - state.lastAimSyncTime < 75) return;
+      state.lastAimSyncTime = now;
+
+      if (net.mode === 'host') {
+        broadcastToGuests({ type: 'SYNC_AIM', tankId: active.id, angle: active.angle, power: active.power, weapon: active.selectedWeapon });
+      } else if (net.mode === 'guest') {
+        sendToHost({ type: 'GUEST_AIM', angle: active.angle, power: active.power, weapon: active.selectedWeapon });
+      }
     }
 
     function adjustAngle(delta) {
       const active = getActiveTank();
-      if (!active || state.phase !== 'AIM' || active.type !== 'human') return;
+      if (!canControlTank(active)) return;
       active.angle = Math.max(0, Math.min(180, active.angle + delta));
       updateHUD();
+      syncAimNetwork(active);
     }
 
     function adjustPower(delta) {
       const active = getActiveTank();
-      if (!active || state.phase !== 'AIM' || active.type !== 'human') return;
+      if (!canControlTank(active)) return;
       active.power = Math.max(100, Math.min(1000, active.power + delta));
       updateHUD();
+      syncAimNetwork(active);
+    }
+
+    function executeMoveTank(tank, dir) {
+      if (!tank || tank.fuel <= 0) return;
+      const step = 4 * dir;
+      const nx = Math.max(25, Math.min(W - 25, tank.x + step));
+      const curY = getSurfaceY(tank.x);
+      const nextY = getSurfaceY(nx);
+
+      if (curY - nextY <= 12) {
+        tank.x = nx;
+        tank.y = nextY - 2;
+        tank.fuel = Math.max(0, tank.fuel - 2);
+        updateHUD();
+      }
     }
 
     function moveTank(dir) {
       const active = getActiveTank();
-      if (!active || state.phase !== 'AIM' || active.type !== 'human' || active.fuel <= 0) return;
+      if (!canControlTank(active) || active.fuel <= 0) return;
 
-      const step = 4 * dir;
-      const nx = Math.max(25, Math.min(W - 25, active.x + step));
-      const curY = getSurfaceY(active.x);
-      const nextY = getSurfaceY(nx);
+      if (net.mode === 'guest') {
+        sendToHost({ type: 'GUEST_MOVE', dir });
+        return;
+      }
 
-      if (curY - nextY <= 12) {
-        active.x = nx;
-        active.y = nextY - 2;
-        active.fuel = Math.max(0, active.fuel - 2);
-        updateHUD();
+      executeMoveTank(active, dir);
+      if (net.mode === 'host') {
+        broadcastToGuests({ type: 'SYNC_POS', tankId: active.id, x: active.x, y: active.y, fuel: active.fuel });
       }
     }
 
@@ -2837,11 +3446,41 @@
       overlay.classList.remove('hidden');
     }
 
+    function checkAllOnlineShopsReady() {
+      if (net.mode !== 'host') return;
+      const needed = [0, ...net.guests.map(g => g.slotIdx)];
+      if (needed.every(id => net.shopReadySet.has(id))) {
+        document.getElementById('shopOverlay').classList.add('hidden');
+        beginRound();
+      }
+    }
+
     function openShopSequence() {
-      for (const tk of state.tanks) {
-        if (tk.type.startsWith('ai_')) {
-          aiAutoBuy(tk);
+      if (net.mode === 'guest') {
+        const myTank = state.tanks.find(tk => tk.id === net.myTankId);
+        if (myTank) {
+          state.phase = 'SHOP';
+          document.getElementById('shopWaitHint').textContent = '';
+          document.getElementById('btnShopDone').disabled = false;
+          renderShopForTank(myTank);
+          document.getElementById('shopOverlay').classList.remove('hidden');
         }
+        return;
+      }
+
+      for (const tk of state.tanks) {
+        if (tk.type.startsWith('ai_')) aiAutoBuy(tk);
+      }
+
+      if (net.mode === 'host') {
+        net.shopReadySet.clear();
+        const hostTank = state.tanks[0];
+        state.phase = 'SHOP';
+        document.getElementById('shopWaitHint').textContent = '';
+        document.getElementById('btnShopDone').disabled = false;
+        renderShopForTank(hostTank);
+        document.getElementById('shopOverlay').classList.remove('hidden');
+        return;
       }
 
       state.shopQueue = state.tanks.filter(tk => tk.type === 'human');
@@ -2851,6 +3490,8 @@
         beginRound();
       } else {
         state.phase = 'SHOP';
+        document.getElementById('shopWaitHint').textContent = '';
+        document.getElementById('btnShopDone').disabled = false;
         renderShopForTank(state.shopQueue[0]);
         document.getElementById('shopOverlay').classList.remove('hidden');
       }
@@ -2939,6 +3580,32 @@
 
     document.getElementById('btnShopDone').onclick = () => {
       sfx.playClick();
+      if (net.mode === 'guest') {
+        const myTank = state.tanks.find(tk => tk.id === net.myTankId);
+        document.getElementById('btnShopDone').disabled = true;
+        document.getElementById('shopWaitHint').textContent = t().waitOtherShop;
+        if (myTank) {
+          sendToHost({
+            type: 'GUEST_SHOP_DONE',
+            money: myTank.money,
+            shield: myTank.shield,
+            parachutes: myTank.parachutes,
+            fuel: myTank.fuel,
+            hp: myTank.hp,
+            inventory: myTank.inventory
+          });
+        }
+        return;
+      }
+
+      if (net.mode === 'host') {
+        document.getElementById('btnShopDone').disabled = true;
+        document.getElementById('shopWaitHint').textContent = t().waitOtherShop;
+        net.shopReadySet.add(0);
+        checkAllOnlineShopsReady();
+        return;
+      }
+
       state.shopQueueIdx += 1;
       if (state.shopQueueIdx < state.shopQueue.length) {
         renderShopForTank(state.shopQueue[state.shopQueueIdx]);
@@ -2975,22 +3642,46 @@
 
     document.getElementById('btnMoveLeft').onclick = () => moveTank(-1);
     document.getElementById('btnMoveRight').onclick = () => moveTank(1);
-    document.getElementById('btnFire').onclick = () => {
+
+    function triggerFireButton() {
       const active = getActiveTank();
-      if (active && state.phase === 'AIM' && active.type === 'human') {
-        fireCurrentTank();
+      if (!canControlTank(active)) return;
+
+      if (net.mode === 'guest') {
+        sendToHost({
+          type: 'GUEST_FIRE',
+          angle: active.angle,
+          power: active.power,
+          weapon: active.selectedWeapon
+        });
+        return;
       }
-    };
+
+      if (net.mode === 'host') {
+        broadcastToGuests({
+          type: 'EXEC_FIRE',
+          tankId: active.id,
+          angle: active.angle,
+          power: active.power,
+          weapon: active.selectedWeapon
+        });
+      }
+      fireCurrentTank();
+    }
+
+    document.getElementById('btnFire').onclick = triggerFireButton;
 
     document.getElementById('weaponSelect').onchange = (e) => {
       const active = getActiveTank();
-      if (active) active.selectedWeapon = e.target.value;
+      if (canControlTank(active)) {
+        active.selectedWeapon = e.target.value;
+        syncAimNetwork(active);
+      }
     };
 
-    // Aim via canvas pointer
     function aimFromCanvasEvent(e) {
       const active = getActiveTank();
-      if (!active || state.phase !== 'AIM' || active.type !== 'human') return;
+      if (!canControlTank(active)) return;
 
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -3007,6 +3698,7 @@
       const dist = Math.hypot(dx, dy);
       active.power = Math.max(120, Math.min(1000, Math.round(dist * 2.1)));
       updateHUD();
+      syncAimNetwork(active);
     }
 
     canvas.addEventListener('mousedown', (e) => {
@@ -3030,17 +3722,15 @@
       state.aimDragging = false;
     });
 
-    // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
-      if (state.phase !== 'AIM') return;
       const active = getActiveTank();
-      if (!active || active.type !== 'human') return;
+      if (!canControlTank(active)) return;
 
       if (e.key === 'ArrowLeft') { e.preventDefault(); adjustAngle(e.shiftKey ? 5 : 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); adjustAngle(e.shiftKey ? -5 : -1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); adjustPower(e.shiftKey ? 50 : 10); }
       else if (e.key === 'ArrowDown') { e.preventDefault(); adjustPower(e.shiftKey ? -50 : -10); }
-      else if (e.key === ' ') { e.preventDefault(); fireCurrentTank(); }
+      else if (e.key === ' ') { e.preventDefault(); triggerFireButton(); }
       else if (e.key === 'a' || e.key === 'A' || e.key === 'ф' || e.key === 'Ф') { moveTank(-1); }
       else if (e.key === 'd' || e.key === 'D' || e.key === 'в' || e.key === 'В') { moveTank(1); }
       else if (e.key === 'Tab') {
@@ -3049,13 +3739,24 @@
         if (sel.options.length > 0) {
           sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
           active.selectedWeapon = sel.value;
+          syncAimNetwork(active);
         }
       }
     });
 
-    // ==================== BOOTSTRAP ====================
+    // ==================== BOOTSTRAP & URL ?room= CHECK ====================
     applyLanguage();
     fitCanvasToViewport();
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam) {
+        document.getElementById('tabOnline').click();
+        document.getElementById('joinCodeInput').value = roomParam.toUpperCase();
+      }
+    } catch (_) {}
+
     requestAnimationFrame(gameLoop);
   </script>
 </body>
