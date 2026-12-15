@@ -6,7 +6,6 @@
   <title>SCORCHED EARTH v1.50 — The Mother of All Games</title>
   <style>
     :root {
-      /* Classic MS-DOS / VGA 16-color palette */
       --dos-black: #000000;
       --dos-blue: #0000aa;
       --dos-cyan: #00aaaa;
@@ -126,7 +125,7 @@
       letter-spacing: 1px;
     }
 
-    /* FULL-HEIGHT CANVAS CONTAINER (NO HUGE BLACK BARS ON MOBILE) */
+    /* FULL-HEIGHT CANVAS CONTAINER */
     .canvas-wrap {
       position: relative;
       flex: 1 1 auto;
@@ -144,7 +143,6 @@
       cursor: crosshair;
     }
 
-    /* ZOOM / VIEW MODE BADGE ON CANVAS */
     .cam-hint {
       position: absolute;
       top: 6px;
@@ -202,6 +200,8 @@
       border: 1px solid var(--dos-gray);
       padding: 3px 5px;
       font-size: inherit;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     select {
@@ -296,26 +296,43 @@
       color: var(--dos-black);
     }
 
-    /* ONLINE LOBBY */
+    /* ONLINE ROOM LOBBY (CLEAR ROOM-FIRST UX, UP TO 4 PLAYERS + BOTS) */
+    .room-banner {
+      background: var(--dos-black);
+      border: 1px solid var(--dos-bright-cyan);
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--dos-bright-cyan);
+      line-height: 1.35;
+    }
+
     .online-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .online-box {
       background: var(--dos-black);
-      border: 1px solid var(--dos-bright-cyan);
+      border: 1px solid var(--dos-gray);
       padding: 7px 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .online-box h3 {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--dos-yellow);
+    }
+
+    .online-box-desc {
+      font-size: 11px;
+      color: var(--dos-gray);
+      line-height: 1.25;
     }
 
     .code-display {
@@ -324,12 +341,12 @@
       justify-content: space-between;
       background: var(--dos-blue);
       border: 1px dashed var(--dos-yellow);
-      padding: 4px 6px;
-      gap: 4px;
+      padding: 5px 7px;
+      gap: 6px;
     }
 
     .room-code-text {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
       letter-spacing: 2px;
       color: var(--dos-yellow);
@@ -346,13 +363,15 @@
       text-transform: uppercase;
       letter-spacing: 2px;
       font-weight: bold;
+      padding: 5px 6px;
     }
 
     .net-status {
       font-size: 11px;
       color: var(--dos-bright-green);
-      min-height: 14px;
+      min-height: 15px;
       margin-bottom: 4px;
+      font-weight: bold;
     }
 
     .setup-grid {
@@ -382,9 +401,19 @@
       max-width: 100%;
     }
 
+    .slots-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--dos-yellow);
+      margin-bottom: 4px;
+      padding: 0 2px;
+    }
+
     .player-row {
       display: grid;
-      grid-template-columns: 18px 1fr 145px;
+      grid-template-columns: 18px 1fr 165px;
       gap: 5px;
       align-items: center;
       background: var(--dos-black);
@@ -520,7 +549,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .player-row {
-        grid-template-columns: 16px 1fr 122px;
+        grid-template-columns: 16px 1fr 135px;
       }
       .top-bar {
         justify-content: space-between;
@@ -534,7 +563,7 @@
 </head>
 <body>
 
-  <!-- CLASSIC MS-DOS TOP STATUS BAR (2 CLEAN ROWS ON MOBILE, NO OVERLAP) -->
+  <!-- CLASSIC MS-DOS TOP STATUS BAR -->
   <div class="top-bar">
     <div class="top-row">
       <span class="dos-tag" id="roundBadge">Р:1/3</span>
@@ -556,7 +585,7 @@
   <!-- GAME CANVAS -->
   <div class="canvas-wrap" id="canvasWrap">
     <canvas id="gameCanvas"></canvas>
-    <button type="button" class="cam-hint" id="btnCamToggle" title="Zoom / Full Map">🔍 100%</button>
+    <button type="button" class="cam-hint" id="btnCamToggle" title="Zoom / Full Map">🔍 Авто-зум</button>
   </div>
 
   <!-- BOTTOM MS-DOS CONTROLS -->
@@ -603,19 +632,24 @@
 
       <div class="mode-tabs">
         <button type="button" class="mode-tab active" id="tabLocal">🎮 Локальная игра / Боты</button>
-        <button type="button" class="mode-tab" id="tabOnline">🌐 Онлайн-комната (по коду)</button>
+        <button type="button" class="mode-tab" id="tabOnline">🌐 Комната для друзей (до 4)</button>
       </div>
 
+      <!-- ONLINE ROOM SECTION: CRYSTAL CLEAR ROOM CODE + UP TO 4 FRIENDS + BOTS -->
       <div id="onlineLobbySection" class="hidden">
+        <div class="room-banner" id="roomInfoBanner">
+          Комната вмещает до <b>4 игроков</b>. Друзья заходят по <b>коду комнаты</b>. Если вас меньше 4 — добавьте ботов в свободные слоты ниже!
+        </div>
         <div class="online-grid">
           <div class="online-box">
-            <h3 id="lblCreateRoom">1. Создать комнату (Хост)</h3>
-            <div style="display:flex; gap:5px;">
-              <input type="text" id="hostNickInput" maxlength="12" placeholder="Ваш позывной" style="flex:1;" />
-              <button type="button" class="btn-dos-primary" id="btnCreateRoom">Создать</button>
-            </div>
+            <h3 id="lblCreateRoom">Создать комнату</h3>
+            <div class="online-box-desc" id="descCreateRoom">Откройте комнату и передайте её код друзьям.</div>
+            <button type="button" class="btn-dos-primary" id="btnCreateRoom" style="width:100%; padding:5px;">Создать комнату</button>
             <div class="code-display" id="roomCodeBox" style="display:none;">
-              <span class="room-code-text" id="roomCodeDisplay">-----</span>
+              <div>
+                <div style="font-size:10px; color:var(--dos-bright-cyan);" id="lblYourRoomCode">КОД КОМНАТЫ:</div>
+                <span class="room-code-text" id="roomCodeDisplay">-----</span>
+              </div>
               <div style="display:flex; gap:4px;">
                 <button type="button" id="btnCopyCode">Код</button>
                 <button type="button" id="btnCopyLink">Ссылка</button>
@@ -624,10 +658,10 @@
           </div>
 
           <div class="online-box">
-            <h3 id="lblJoinRoom">2. Войти по кодовому слову</h3>
-            <input type="text" id="guestNickInput" maxlength="12" placeholder="Ваш позывной" />
+            <h3 id="lblJoinRoom">Войти в комнату друга</h3>
+            <div class="online-box-desc" id="descJoinRoom">Введите кодовое слово комнаты, которое дал друг.</div>
             <div class="join-row">
-              <input type="text" id="joinCodeInput" maxlength="8" placeholder="КОД (TANKZ)" />
+              <input type="text" id="joinCodeInput" maxlength="8" placeholder="КОД КОМНАТЫ" />
               <button type="button" class="btn-dos-primary" id="btnJoinRoom">Войти</button>
             </div>
           </div>
@@ -667,6 +701,10 @@
         <div class="biome-grid" id="biomeGrid"></div>
       </div>
 
+      <div class="slots-header">
+        <span id="lblSlotsTitle">Участники матча (макс. 4: друзья и/или боты)</span>
+        <span id="lblRoomCapacity" style="color:var(--dos-bright-cyan);"></span>
+      </div>
       <div id="playersSetupList"></div>
 
       <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
@@ -796,24 +834,29 @@
       ru: {
         subtitle: '«The Mother of All Games» — MS-DOS VGA Artillery',
         tabLocal: '🎮 Локальная игра / Боты',
-        tabOnline: '🌐 Онлайн-комната (по коду)',
-        createRoomTitle: '1. Создать комнату (Хост)',
-        joinRoomTitle: '2. Войти по кодовому слову',
-        nickPlaceholder: 'Ваш позывной',
-        codePlaceholder: 'КОД (TANKZ)',
-        createBtn: 'Создать',
-        joinBtn: 'Войти',
+        tabOnline: '🌐 Комната для друзей (до 4)',
+        roomBannerHtml: 'Комната вмещает до <b>4 игроков</b>. Друзья подключаются по <b>коду комнаты</b>. Если вас меньше 4 — добавьте ботов в свободные слоты ниже!',
+        createRoomTitle: 'Создать комнату',
+        descCreateRoom: 'Откройте комнату и передайте её кодовое слово друзьям.',
+        yourRoomCodeLabel: 'КОД ЭТОЙ КОМНАТЫ:',
+        joinRoomTitle: 'Войти в комнату друга',
+        descJoinRoom: 'Введите кодовое слово комнаты, которое прислал друг.',
+        codePlaceholder: 'КОД КОМНАТЫ',
+        createBtn: 'Создать комнату',
+        joinBtn: 'Войти в комнату',
         copyCodeBtn: 'Код',
         copyLinkBtn: 'Ссылка',
         copiedMsg: 'Скопировано!',
-        netConnecting: 'Подключение к сети...',
-        netRoomReady: 'Комната создана! Передайте кодовое слово другу.',
-        netConnectedGuest: 'Подключено к комнате! Ожидайте старта от хоста...',
-        netPlayerJoined: 'Игрок подключился к комнате!',
-        netPlayerLeft: 'Игрок покинул комнату.',
-        netError: 'Не удалось подключиться. Проверьте код или сеть.',
-        waitHostStart: 'Ожидание запуска матча хостом...',
-        waitOtherShop: 'Ожидание покупок других игроков...',
+        netConnecting: 'Создаём / подключаем комнату...',
+        netRoomReady: 'Комната открыта! Свободные слоты ниже можно занять друзьями или ботами.',
+        netConnectedGuest: 'Вы в комнате! Ожидайте старта матча от создателя комнаты...',
+        netPlayerJoined: 'Друг вошёл в комнату!',
+        netPlayerLeft: 'Друг вышел из комнаты (слот освободился).',
+        netRoomFull: 'Комната заполнена (максимум 4 игрока).',
+        netError: 'Комната не найдена или нет связи. Проверьте код комнаты.',
+        waitHostStart: 'Ожидание запуска матча...',
+        waitOtherShop: 'Ожидание покупок друзей...',
+        slotsTitle: 'Участники матча (до 4: друзья и/или боты)',
         roundsLabel: 'Количество раундов',
         round1: '1 Раунд (Быстрая дуэль)',
         round3: '3 Раунда (Классика)',
@@ -853,13 +896,13 @@
         newMatchBtn: 'НОВЫЙ МАТЧ',
         buyBtn: 'Купить',
         ownedLabel: 'Есть',
-        typeHuman: 'Игрок (Локально)',
-        typeRemote: 'Игрок (Онлайн)',
+        typeHuman: 'Игрок (За этим экраном)',
+        typeRemote: 'Друг (В комнате онлайн)',
         typeEasy: 'Бот: Мазила',
         typeMed: 'Бот: Стрелок',
         typeHard: 'Бот: Киборг',
-        typeOff: 'Выкл',
-        defaultNames: ['Командир', 'Ганс', 'Брут', 'Кибер-Х'],
+        typeOff: 'Пустой слот',
+        defaultNames: ['Игрок 1', 'Игрок 2', 'Игрок 3', 'Игрок 4'],
         hintHtml: 'Управление: <b>◄/►</b> угол, <b>▲/▼</b> сила, <b>Пробел</b> выстрел, <b>Tab</b> смена снаряда, <b>A/D</b> переезд.<br/>Кнопка <b>🔍</b> в правом верхнем углу арены переключает крупный зум и обзор всей карты.',
         switchTitle: 'Switch to English',
         camAuto: '🔍 Авто-зум',
@@ -906,24 +949,29 @@
       en: {
         subtitle: '«The Mother of All Games» — MS-DOS VGA Artillery',
         tabLocal: '🎮 Local Game / Bots',
-        tabOnline: '🌐 Online Room (Code Word)',
-        createRoomTitle: '1. Create Room (Host)',
-        joinRoomTitle: '2. Join via Code Word',
-        nickPlaceholder: 'Your Callsign',
-        codePlaceholder: 'CODE (TANKZ)',
-        createBtn: 'Create',
-        joinBtn: 'Join',
+        tabOnline: '🌐 Friends Room (Up to 4)',
+        roomBannerHtml: 'A room holds up to <b>4 players</b>. Friends join via the <b>Room Code</b>. If fewer than 4 friends join, fill empty slots with bots below!',
+        createRoomTitle: 'Create Room',
+        descCreateRoom: 'Open a room and share its code word with your friends.',
+        yourRoomCodeLabel: 'THIS ROOM CODE:',
+        joinRoomTitle: 'Join Friend’s Room',
+        descJoinRoom: 'Enter the room code word shared by your friend.',
+        codePlaceholder: 'ROOM CODE',
+        createBtn: 'Create Room',
+        joinBtn: 'Join Room',
         copyCodeBtn: 'Code',
         copyLinkBtn: 'Link',
         copiedMsg: 'Copied!',
-        netConnecting: 'Connecting to network...',
-        netRoomReady: 'Room created! Share the code word with your friend.',
-        netConnectedGuest: 'Connected to room! Waiting for host to start...',
-        netPlayerJoined: 'Player joined the room!',
-        netPlayerLeft: 'Player left the room.',
-        netError: 'Connection failed. Check code word or network.',
-        waitHostStart: 'Waiting for host to launch match...',
-        waitOtherShop: 'Waiting for other players to finish shopping...',
+        netConnecting: 'Connecting to room...',
+        netRoomReady: 'Room is open! Empty slots below can be filled by friends or bots.',
+        netConnectedGuest: 'Joined the room! Waiting for room creator to start...',
+        netPlayerJoined: 'A friend joined the room!',
+        netPlayerLeft: 'A friend left the room (slot freed).',
+        netRoomFull: 'Room is full (max 4 players).',
+        netError: 'Room not found or network error. Check the room code.',
+        waitHostStart: 'Waiting for host to start...',
+        waitOtherShop: 'Waiting for friends to finish shopping...',
+        slotsTitle: 'Match Slots (up to 4: friends and/or bots)',
         roundsLabel: 'Number of Rounds',
         round1: '1 Round (Quick Duel)',
         round3: '3 Rounds (Classic)',
@@ -963,13 +1011,13 @@
         newMatchBtn: 'NEW MATCH',
         buyBtn: 'Buy',
         ownedLabel: 'Owned',
-        typeHuman: 'Human (Local)',
-        typeRemote: 'Human (Online)',
+        typeHuman: 'Player (This screen)',
+        typeRemote: 'Friend (Online room)',
         typeEasy: 'Bot: Rookie',
         typeMed: 'Bot: Gunner',
         typeHard: 'Bot: Cyborg',
-        typeOff: 'Off',
-        defaultNames: ['Commander', 'Hans', 'Brutus', 'Cyber-X'],
+        typeOff: 'Empty slot',
+        defaultNames: ['Player 1', 'Player 2', 'Player 3', 'Player 4'],
         hintHtml: 'Controls: <b>◄/►</b> angle, <b>▲/▼</b> power, <b>Space</b> fire, <b>Tab</b> switch weapon, <b>A/D</b> drive.<br/>Use the <b>🔍</b> button in the top-right of the arena to toggle auto-zoom vs full-map view.',
         switchTitle: 'Переключить на русский',
         camAuto: '🔍 Auto-Zoom',
@@ -1153,7 +1201,6 @@
     const sfx = new SoundFX();
 
     // ==================== GAME CONSTANTS & CATALOG ====================
-    // World coordinates (1200x700), rendered via dynamic responsive camera viewport
     const W = 1200;
     const H = 700;
     const GRAVITY = 280;
@@ -1170,7 +1217,6 @@
     const MAT_WIN_DARK = 5;
     const MAT_FOLIAGE = 6;
 
-    // Classic VGA bright tank colors
     const TANK_COLORS = ['#ff5555', '#55ffff', '#55ff55', '#ffff55'];
 
     const WEAPONS = [
@@ -1195,7 +1241,6 @@
     const ctx = canvas.getContext('2d');
     const canvasWrap = document.getElementById('canvasWrap');
 
-    // Offscreen terrain canvas so we can drawImage() with camera zoom/pan cleanly
     const terrainCanvas = document.createElement('canvas');
     terrainCanvas.width = W;
     terrainCanvas.height = H;
@@ -1207,18 +1252,18 @@
     let terrainDirty = true;
 
     const cam = {
-      autoZoom: true, // On portrait phones, zooms into action so tanks & terrain fill screen vertically!
+      autoZoom: true,
       x: W / 2,
       y: H / 2,
       scale: 1
     };
 
     const net = {
-      mode: 'local',
+      mode: 'local', // 'local' | 'host' | 'guest'
       peer: null,
       roomCode: '',
       hostConn: null,
-      guests: [],
+      guests: [], // [{ peerId, conn, slotIdx }]
       myTankId: 0,
       shopReadySet: new Set()
     };
@@ -1276,15 +1321,12 @@
       const fitScaleY = ch / H;
       const fullMapScale = Math.min(fitScaleX, fitScaleY);
 
-      // In portrait mode (ch > cw), fullMapScale makes the 1200x700 world tiny with huge black bars.
-      // Auto-zoom fills the screen height nicely and follows the active tank / flying shell!
       const isPortrait = ch > cw * 1.05;
       let targetScale = fullMapScale;
       let targetX = W / 2;
       let targetY = H / 2;
 
       if (cam.autoZoom && isPortrait) {
-        // Fill ~75% of screen height so tanks, mountains, and sky are large and crisp
         targetScale = Math.max(fullMapScale, (ch / H) * 0.78);
 
         if (state.projectiles.length > 0) {
@@ -1304,19 +1346,13 @@
         }
       }
 
-      // Clamp camera center so we don't scroll outside world bounds
       const halfViewW = (cw / targetScale) * 0.5;
       const halfViewH = (ch / targetScale) * 0.5;
-      if (halfViewW * 2 >= W) {
-        targetX = W / 2;
-      } else {
-        targetX = Math.max(halfViewW, Math.min(W - halfViewW, targetX));
-      }
-      if (halfViewH * 2 >= H) {
-        targetY = H / 2;
-      } else {
-        targetY = Math.max(halfViewH, Math.min(H - halfViewH, targetY));
-      }
+      if (halfViewW * 2 >= W) targetX = W / 2;
+      else targetX = Math.max(halfViewW, Math.min(W - halfViewW, targetX));
+
+      if (halfViewH * 2 >= H) targetY = H / 2;
+      else targetY = Math.max(halfViewH, Math.min(H - halfViewH, targetY));
 
       const lerp = Math.min(1, dt * 6);
       cam.scale += (targetScale - cam.scale) * lerp;
@@ -1760,8 +1796,8 @@
       terrainDirty = false;
     }
 
-    // ==================== MULTIPLAYER (AMONG US CODE WORD ROOMS) ====================
-    function generateCodeWord() {
+    // ==================== MULTIPLAYER ROOMS (UP TO 4 FRIENDS + BOTS) ====================
+    function generateRoomCode() {
       const words = [
         'TANKZ', 'BLAST', 'NUKEZ', 'SHELL', 'ALPHA', 'BRAVO', 'COBRA',
         'VIPER', 'TITAN', 'ORBIT', 'STORM', 'BLITZ', 'SPARK', 'FLAME',
@@ -1778,6 +1814,17 @@
         el.textContent = text;
         el.style.color = color;
       }
+    }
+
+    function updateRoomCapacityBadge() {
+      const badge = document.getElementById('lblRoomCapacity');
+      if (!badge) return;
+      let activeCount = 0;
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`pType_${i}`);
+        if (sel && sel.value !== 'off') activeCount++;
+      }
+      badge.textContent = `[${activeCount}/4]`;
     }
 
     function teardownNetwork() {
@@ -1810,6 +1857,7 @@
     }
 
     function syncLobbySlotsToGuests() {
+      updateRoomCapacityBadge();
       if (net.mode !== 'host') return;
       const slots = [];
       for (let i = 0; i < 4; i++) {
@@ -1842,9 +1890,8 @@
         return;
       }
 
-      const code = generateCodeWord();
+      const code = generateRoomCode();
       const peerId = `scorch-room-${code}`;
-      const hostNick = document.getElementById('hostNickInput').value.trim() || t().defaultNames[0];
 
       try {
         const peer = new PeerClass(peerId);
@@ -1858,19 +1905,20 @@
           document.getElementById('roomCodeBox').style.display = 'flex';
           setNetStatus(t().netRoomReady, 'var(--dos-bright-green)');
 
-          const n0 = document.getElementById('pName_0');
           const t0 = document.getElementById('pType_0');
-          if (n0) n0.value = hostNick;
           if (t0) t0.value = 'human';
+          updateMenuControlsForRole();
           syncLobbySlotsToGuests();
         });
 
         peer.on('connection', (conn) => {
           conn.on('open', () => {
             if (net.guests.length >= 3) {
-              conn.close();
+              conn.send({ type: 'ROOM_FULL' });
+              setTimeout(() => { try { conn.close(); } catch (_) {} }, 200);
               return;
             }
+            // Pick first slot not already occupied by host (0) or another online friend
             let slotIdx = -1;
             for (let i = 1; i < 4; i++) {
               const sel = document.getElementById(`pType_${i}`);
@@ -1880,18 +1928,20 @@
               }
             }
             if (slotIdx === -1) {
-              conn.close();
+              conn.send({ type: 'ROOM_FULL' });
+              setTimeout(() => { try { conn.close(); } catch (_) {} }, 200);
               return;
             }
 
-            const guestEntry = { peerId: conn.peer, conn, name: `Guest ${slotIdx + 1}`, slotIdx };
+            const guestEntry = { peerId: conn.peer, conn, slotIdx };
             net.guests.push(guestEntry);
 
             const typeSel = document.getElementById(`pType_${slotIdx}`);
             if (typeSel) typeSel.value = 'remote';
 
             conn.send({ type: 'WELCOME', assignedSlot: slotIdx });
-            setNetStatus(t().netPlayerJoined, 'var(--dos-bright-green)');
+            setNetStatus(`${t().netPlayerJoined} (${net.guests.length + 1}/4)`, 'var(--dos-bright-green)');
+            updateMenuControlsForRole();
             syncLobbySlotsToGuests();
           });
 
@@ -1905,6 +1955,7 @@
               const typeSel = document.getElementById(`pType_${removed.slotIdx}`);
               if (typeSel) typeSel.value = 'ai_easy';
               setNetStatus(t().netPlayerLeft, 'var(--dos-yellow)');
+              updateMenuControlsForRole();
               syncLobbySlotsToGuests();
             }
           });
@@ -1934,7 +1985,6 @@
         return;
       }
 
-      const guestNick = document.getElementById('guestNickInput').value.trim() || t().defaultNames[1];
       const hostPeerId = `scorch-room-${rawCode}`;
 
       try {
@@ -1949,7 +1999,6 @@
 
           conn.on('open', () => {
             setNetStatus(t().netConnectedGuest, 'var(--dos-bright-green)');
-            conn.send({ type: 'HELLO', name: guestNick });
             updateMenuControlsForRole();
           });
 
@@ -1978,11 +2027,13 @@
       if (!msg || typeof msg !== 'object') return;
       const guest = net.guests.find(g => g.conn === conn);
 
-      if (msg.type === 'HELLO' && guest) {
-        guest.name = String(msg.name || guest.name).slice(0, 14);
-        const nameInp = document.getElementById(`pName_${guest.slotIdx}`);
-        if (nameInp) nameInp.value = guest.name;
-        syncLobbySlotsToGuests();
+      if (msg.type === 'GUEST_RENAME' && guest) {
+        const cleanName = String(msg.name || '').trim().slice(0, 14);
+        if (cleanName) {
+          const nameInp = document.getElementById(`pName_${guest.slotIdx}`);
+          if (nameInp) nameInp.value = cleanName;
+          syncLobbySlotsToGuests();
+        }
       } else if (msg.type === 'GUEST_AIM' && guest) {
         const tk = state.tanks.find(x => x.id === guest.slotIdx);
         if (tk && getActiveTank()?.id === tk.id && state.phase === 'AIM') {
@@ -2031,16 +2082,22 @@
     function handleGuestReceivedData(msg) {
       if (!msg || typeof msg !== 'object') return;
 
-      if (msg.type === 'WELCOME') {
+      if (msg.type === 'ROOM_FULL') {
+        setNetStatus(t().netRoomFull, 'var(--dos-bright-red)');
+        teardownNetwork();
+      } else if (msg.type === 'WELCOME') {
         net.myTankId = msg.assignedSlot;
+        updateMenuControlsForRole();
       } else if (msg.type === 'LOBBY_UPDATE') {
         if (msg.slots) {
           msg.slots.forEach((s, i) => {
             const nEl = document.getElementById(`pName_${i}`);
             const tEl = document.getElementById(`pType_${i}`);
-            if (nEl) nEl.value = s.name;
+            // Don't overwrite guest's own input while typing
+            if (nEl && document.activeElement !== nEl) nEl.value = s.name;
             if (tEl) tEl.value = s.type;
           });
+          updateRoomCapacityBadge();
         }
         if (msg.biome) {
           state.selectedBiome = msg.biome;
@@ -2133,9 +2190,11 @@
       for (let i = 0; i < 4; i++) {
         const nEl = document.getElementById(`pName_${i}`);
         const tEl = document.getElementById(`pType_${i}`);
-        if (nEl) nEl.disabled = isGuest;
+        // Guest can edit their own tank name in their assigned slot!
+        if (nEl) nEl.disabled = isGuest && i !== net.myTankId;
         if (tEl) tEl.disabled = isGuest;
       }
+      updateRoomCapacityBadge();
     }
 
     // ==================== MENU & LOCALIZATION UI ====================
@@ -2188,7 +2247,13 @@
             <option value="off" ${prevSelect === 'off' ? 'selected' : ''}>${tr.typeOff}</option>
           </select>
         `;
-        row.querySelector('input').addEventListener('input', syncLobbySlotsToGuests);
+        row.querySelector('input').addEventListener('input', (e) => {
+          if (net.mode === 'guest' && i === net.myTankId) {
+            sendToHost({ type: 'GUEST_RENAME', name: e.target.value });
+          } else {
+            syncLobbySlotsToGuests();
+          }
+        });
         row.querySelector('select').addEventListener('change', syncLobbySlotsToGuests);
         container.appendChild(row);
       }
@@ -2207,15 +2272,18 @@
       document.getElementById('menuSubtitle').textContent = tr.subtitle;
       document.getElementById('tabLocal').textContent = tr.tabLocal;
       document.getElementById('tabOnline').textContent = tr.tabOnline;
+      document.getElementById('roomInfoBanner').innerHTML = tr.roomBannerHtml;
       document.getElementById('lblCreateRoom').textContent = tr.createRoomTitle;
+      document.getElementById('descCreateRoom').textContent = tr.descCreateRoom;
+      document.getElementById('lblYourRoomCode').textContent = tr.yourRoomCodeLabel;
       document.getElementById('lblJoinRoom').textContent = tr.joinRoomTitle;
-      document.getElementById('hostNickInput').placeholder = tr.nickPlaceholder;
-      document.getElementById('guestNickInput').placeholder = tr.nickPlaceholder;
+      document.getElementById('descJoinRoom').textContent = tr.descJoinRoom;
       document.getElementById('joinCodeInput').placeholder = tr.codePlaceholder;
       document.getElementById('btnCreateRoom').textContent = tr.createBtn;
       document.getElementById('btnJoinRoom').textContent = tr.joinBtn;
       document.getElementById('btnCopyCode').textContent = tr.copyCodeBtn;
       document.getElementById('btnCopyLink').textContent = tr.copyLinkBtn;
+      document.getElementById('lblSlotsTitle').textContent = tr.slotsTitle;
 
       document.getElementById('lblRounds').textContent = tr.roundsLabel;
       document.getElementById('optRound1').textContent = tr.round1;
@@ -3081,7 +3149,6 @@
     // ==================== RENDERING (CLASSIC MS-DOS VGA + CAMERA) ====================
     function drawWorldSky() {
       const b = state.currentBiome;
-      // Classic DOS high-contrast sky gradients
       const grad = ctx.createLinearGradient(0, 0, 0, H);
       if (b === 'mountains') {
         grad.addColorStop(0, '#000033');
@@ -3238,7 +3305,6 @@
           ctx.fill();
         }
 
-        // Turret Barrel
         const rad = (tk.angle * Math.PI) / 180;
         ctx.strokeStyle = tk.color;
         ctx.lineWidth = 4;
@@ -3247,16 +3313,12 @@
         ctx.lineTo(Math.cos(rad) * 18, -8 - Math.sin(rad) * 18);
         ctx.stroke();
 
-        // Dome
         ctx.fillStyle = tk.color;
         ctx.beginPath();
         ctx.arc(0, -8, 8, Math.PI, 0);
         ctx.fill();
-
-        // Hull
         ctx.fillRect(-14, -8, 28, 8);
 
-        // Treads
         ctx.fillStyle = '#aaaaaa';
         ctx.fillRect(-12, -2, 24, 4);
 
@@ -3268,7 +3330,6 @@
           ctx.stroke();
         }
 
-        // Active Tank Pointer
         if (activeTank && activeTank.id === tk.id && state.phase === 'AIM') {
           ctx.fillStyle = '#ffff55';
           ctx.beginPath();
@@ -3279,7 +3340,6 @@
           ctx.fill();
         }
 
-        // High-contrast DOS nameplate
         ctx.font = 'bold 12px Courier New';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#000000';
@@ -3296,7 +3356,6 @@
         ctx.restore();
       }
 
-      // Projectiles & Trails
       for (const p of state.projectiles) {
         if (p.trail.length > 1) {
           ctx.strokeStyle = '#aaaaaa';
@@ -3310,19 +3369,16 @@
         ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
       }
 
-      // Napalm Fire
       for (const n of state.napalmDrops) {
         ctx.fillStyle = Math.random() < 0.5 ? '#ff5555' : '#ffff55';
         ctx.fillRect(n.x - 3, n.y - 4, 6, 6);
       }
 
-      // Explosion Particles
       for (const pt of state.particles) {
         ctx.fillStyle = pt.color;
         ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
       }
 
-      // Floating Texts
       ctx.font = 'bold 14px Courier New';
       ctx.textAlign = 'center';
       for (const ft of state.floatingTexts) {
@@ -3332,7 +3388,6 @@
         ctx.fillText(ft.text, ft.x, ft.y);
       }
 
-      // DOS Speech Bubble
       if (state.activeSpeech) {
         const speaker = state.tanks.find(tk => tk.id === state.activeSpeech.tankId);
         if (speaker && speaker.alive) {
@@ -3355,7 +3410,6 @@
 
       ctx.restore();
 
-      // Fixed HUD Wind Arrow at top-center of viewport
       if (state.wind !== 0) {
         const cx = cw / 2;
         const cy = 18;
